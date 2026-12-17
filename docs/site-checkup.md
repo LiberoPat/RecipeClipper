@@ -11,13 +11,42 @@ Runs cover about 20 sites each, different ones every time. The 2026-11-20 run
 was blocked entirely (proxy), so its batch 1 was run on 2026-11-21 with the
 sites that were reachable; "not tested" sites go first next run.
 
-Next run, in order: cookpad, then the rest of the schedule list. The 2026-11-21
+Next run, in order: the "retest" sites of 2026-12-15 (cookpad, lecker.de, cuisineactuelle.fr, recipetineats, recetasderechupete, mundoreceitabolos), then the rest of the schedule list. The 2026-11-21
 recheck from a home connection covered the 21 sites the cloud run missed; the 8 that
 block a plain fetch even there (allrecipes, simplyrecipes, seriouseats, chefkoch.de,
 budgetbytes, foodnetwork, halfbakedharvest, sallysbakingaddiction) can only be checked
 through the app's rendered fetch.
 
 ## Runs
+
+### 2026-12-15
+
+Method as before: plain GET (curl, mobile Safari user-agent, ~1.5 s apart) of recipe URLs
+found from each site's listing page, run through `BlogPageParser.parse` (JVM, a throwaway
+test, not committed) and compared with the page. The sites marked "retest" go first next time.
+
+| Site | Result |
+|---|---|
+| bonappetit.com (3) | pass; the "Do Ahead:" note is glued to the last step with a newline: advice, not noise, so no rule |
+| cooking.nytimes.com (3) | pass (groups kept) |
+| delish.com (3) | pass |
+| epicurious.com (3) | pass (groups kept); the method repeats amounts inline, as the site writes it |
+| pinchofyum.com (1) | pass (the listing's other links were not recipes) |
+| onceuponachef.com (3) | pass |
+| eatsmarter.de (3) | pass (de; "0.5 Bund" is the site's own) |
+| receitasnestle.com.br (3) | pass (pt-br) |
+| cuisine.journaldesfemmes.fr (3) | pass (fr); "2 unité oeuf" and a total of 15 min on a 15 + 35 min recipe are the site's own data |
+| cocinafacil.com.mx (3) | issue #470: every JSON-LD ingredient line starts with "null", so nothing scales; its third page has no recipe data (NoRecipeFound, right) |
+| cookaround.com (3) | issue #471: group headings lost (frolla, crema, decorare); a card can't line up because the equipment list sits in the same ul |
+| allrecipes, simplyrecipes, seriouseats, eatingwell, foodandwine | blocked (402) |
+| chefkoch.de, thekitchn, cookieandkate, damndelicious, ambitiouskitchen, justonecookbook, gimmesomeoven, themediterraneandish, sugarspunrun, yummly | blocked (403) |
+| tasty.co (406), kitchenstories.com (410) | blocked |
+| cuisineactuelle.fr, recipetineats.com | retest: the listing URL gave 404 |
+| cookpad.com (us, jp), lecker.de, recetasderechupete.com, mundoreceitabolos.com.br, skinnytaste, natashaskitchen, cafedelites, wellplated | retest: no recipe link in the listing's plain HTML (script-rendered), or only non-recipe pages |
+
+Video links (YouTube / TikTok / Instagram): the repo still has no handling (#418 and #307 are
+the open requests), so nothing to check or break.
+Rules added: none (`site-rules.json` unchanged). A cookaround.com card was tried and reverted: see #471.
 
 ### 2026-11-21 recheck from a home connection
 
