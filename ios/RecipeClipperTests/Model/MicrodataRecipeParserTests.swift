@@ -164,4 +164,117 @@ final class MicrodataRecipeParserTests: XCTestCase {
         XCTAssertNil(parse(page(#"<meta itemprop="image" content="content://media/external/images/media/1">"#))?.image)
         XCTAssertNil(parse(page("", og: #"<meta property="og:image" content="file:///data/x.db">"#))?.image)
     }
+
+    // MARK: - A Recipe element that marks up only its name: its text, split as written text
+    // (Android's MicrodataWrittenRecipeTest, case for case; the page is
+    // shared/fixtures/pages/microdata-cheesecakefactory-jambalaya-pasta.html).
+
+    private func written(_ body: String, lang: String = "en") -> Recipe? {
+        parse("<html lang='\(lang)'><head></head><body>\(body)</body></html>")
+    }
+
+    func testTheCheesecakeFactorysRecipeMarkedUpByNameOnlyImportsAsWritten() throws {
+        let url = "https://www.thecheesecakefactory.com/recipes/cajun-jambalaya-pasta"
+        let result = BlogRecipeSource.parse(html: try pageFixture("microdata-cheesecakefactory-jambalaya-pasta"), url: url)
+        guard case .success(let recipe) = result else { return XCTFail("\(result)") }
+
+        XCTAssertEqual(recipe.name, "Cajun Jambalaya Pasta")
+        XCTAssertEqual(recipe.ingredients, [
+            "2 fz. Olive Oil",
+            "1 lb. Boneless/Skinless Chicken Breasts, cut into 1\" pieces",
+            "2 Tbls. Cajun Spice Blend",
+            "4 oz. Red, Yellow, Green Peppers, cut into thin strips",
+            "4 oz. Red Onions, cut into thin strips",
+            "6 oz. Shrimp (shells, tails, and veins removed)",
+            "1 Tbl. Blanched Garlic, minced",
+            "2 tsps. Cajun Spice Blend",
+            "1/2 tsp. Kosher Salt",
+            "1/4 tsp. Ground Black Pepper",
+            "4 oz. Roma Tomatoes, diced 1\" pieces",
+            "1-1/2 cups Spicy Chicken-Seafood Broth",
+            "1 Tbl. Chopped Parsley",
+            "1 lb. Linguini Pasta (fresh)",
+        ])
+        XCTAssertEqual(recipe.instructions.count, 5)
+        XCTAssertTrue(recipe.instructions.first?.hasPrefix("Heat the olive oil in a large sauté pan.") == true)
+        XCTAssertEqual(
+            recipe.instructions.last,
+            "Place the pasta into serving bowls. Spoon the jambalaya over the pasta. Garnish with a sprinkle of freshly chopped parsley."
+        )
+        XCTAssertEqual(recipe.yield, "2") // "Servings: 2", read as the splitter reads a labelled yield
+        XCTAssertEqual(
+            recipe.image,
+            "https://www.thecheesecakefactory.com/sites/default/files/styles/full_width_xl/public/2021-09/"
+                + "Recipe-Cajun-Jambalaya-Pasta%20.jpg?itok=bNgS9kNy"
+        )
+        XCTAssertEqual(recipe.language, "en")
+        XCTAssertEqual(recipe.sourceUrl, url)
+    }
+
+    func testALineThatIsOnlyALinkIsNotAStep() throws {
+        let recipe = try XCTUnwrap(written("""
+            <article itemscope itemtype="https://schema.org/Recipe"><h1 itemprop="name">Toast</h1>
+            <h4>Ingredients</h4><ul><li>2 slices bread</li><li>1 tbsp butter</li></ul>
+            <h4>Directions</h4><ol><li>Toast the bread.</li><li>Butter it, see <a href="/b">our butter</a>.</li></ol>
+            <div><a href="/recipes">View More Recipes</a></div>
+            <form><textarea>Leave a comment</textarea><p>Your name</p></form>
+            <aside><p>Sign up for our newsletter.</p></aside></article>
+            """))
+        XCTAssertEqual(recipe.ingredients, ["2 slices bread", "1 tbsp butter"])
+        XCTAssertEqual(recipe.instructions, ["Toast the bread.", "Butter it, see our butter."])
+    }
+
+    func testTextNotLaidOutAsARecipeStillFindsNothing() {
+        XCTAssertNil(written("""
+            <div itemscope itemtype="https://schema.org/Recipe"><span itemprop="name">Toast</span>
+            <p>We love toast with 2 slices of bread and butter. Toast it and eat it.</p></div>
+            """))
+        XCTAssertNil(written("""
+            <div itemscope itemtype="https://schema.org/Recipe"><span itemprop="name">Toast</span>
+            <h4>Ingredients</h4><ul><li>2 slices bread</li><li>1 tbsp butter</li></ul></div>
+            """))
+        XCTAssertNil(written(#"<div itemscope itemtype="https://schema.org/Recipe"><span itemprop="name">Toast</span></div>"#))
+        // Text outside the Recipe element is never read.
+        XCTAssertNil(written("""
+            <div itemscope itemtype="https://schema.org/Recipe"><span itemprop="name">Toast</span></div>
+            <h4>Ingredients</h4><ul><li>2 slices bread</li><li>1 tbsp butter</li></ul><h4>Directions</h4><ol><li>Toast.</li></ol>
+            """))
+    }
+
+    func testThePagesOwnWordsInItsLanguageAndAMarkedUpYieldWins() throws {
+        let recipe = try XCTUnwrap(written("""
+            <div itemscope itemtype="https://schema.org/Recipe"><h1 itemprop="name">Toast</h1>
+            <meta itemprop="recipeYield" content="4 Portionen"><p>Für 2 Personen</p>
+            <h3>Zutaten</h3><ul><li>2 Scheiben Brot</li><li>1 EL Butter</li></ul>
+            <h3>Zubereitung</h3><ol><li>Das Brot toasten.</li><li>Mit Butter bestreichen.</li></ol></div>
+            """, lang: "de"))
+        XCTAssertEqual(recipe.language, "de")
+        XCTAssertEqual(recipe.ingredients, ["2 Scheiben Brot", "1 EL Butter"])
+        XCTAssertEqual(recipe.instructions, ["Das Brot toasten.", "Mit Butter bestreichen."])
+        XCTAssertEqual(recipe.yield, "4 Portionen")
+    }
+
+    func testAPageWithAJsonLdRecipeIsReadFromItAsBefore() {
+        let html = """
+            <html><head><script type="application/ld+json">{"@type":"Recipe","name":"From JSON-LD",
+            "recipeIngredient":["1 egg"],"recipeInstructions":"Boil."}</script></head><body>
+            <div itemscope itemtype="https://schema.org/Recipe"><span itemprop="name">Toast</span>
+            <h4>Ingredients</h4><ul><li>2 slices bread</li><li>1 tbsp butter</li></ul>
+            <h4>Directions</h4><ol><li>Toast.</li></ol></div></body></html>
+            """
+        guard case .success(let recipe) = BlogRecipeSource.parse(html: html, url: "https://x.example/r") else {
+            return XCTFail("no recipe")
+        }
+        XCTAssertEqual(recipe.name, "From JSON-LD")
+        XCTAssertEqual(recipe.ingredients, ["1 egg"])
+    }
+
+    func testANameOnlyRecipeThatDoesntSplitStaysNoRecipeFoundWithThePageForTheModel() {
+        let fetched = BlogRecipeSource.parsePage(html: """
+            <html><body><div itemscope itemtype="https://schema.org/Recipe"><span itemprop="name">Toast</span>
+            <p>Toast is lovely.</p></div></body></html>
+            """, url: "https://x.example/r")
+        guard case .error(.noRecipeFound) = fetched.result else { return XCTFail("\(fetched.result)") }
+        XCTAssertEqual(fetched.page?.lines, ["Toast", "Toast is lovely."])
+    }
 }

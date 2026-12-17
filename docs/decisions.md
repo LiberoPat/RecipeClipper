@@ -864,6 +864,26 @@ has no steps. Rules, pinned by tests on the same pages on both platforms:
   names its groups in `<h5>`s between the microdata's lines, and a card that
   lines up one-to-one adds them as headings. Only the headings; the step
   noise rules and WP Recipe Maker's parts stay JSON-LD's.
+- **A Recipe item that marks up only its name is read as written text**
+  (December 2026, thecheesecakefactory.com). Its page has no JSON-LD and an
+  `<article itemscope itemtype="https://schema.org/Recipe">` whose one
+  itemprop is the name; "Servings: 2", an "Ingredients" `<h4>` over a `<ul>`
+  and a "Directions" `<h4>` over an `<ol>` sit inside it as plain HTML. It
+  ended in `NoRecipeFound`, and #435's article reading rightly passes it over
+  (a heading after the list ends the steps). The page itself says that
+  element is the recipe, so when the item has a name and no ingredients and
+  no steps, its own text (`PageTextReader.lines`: the page reading, inside
+  that element only, without lines that are nothing but link text, forms or
+  asides) goes through `RecipeTextSplitter` in the recipe's language, as a
+  Reddit post's does. The name stays the microdata's, a marked-up yield or
+  time wins over the text's, the photo is found as above. It needs the
+  splitter's ingredients block and steps, so prose, an ingredients list alone
+  or a language with no tables still ends in `NoRecipeFound` (and the
+  on-device model and #435 as before); text outside the element is never
+  read. A page that parsed before can't change: JSON-LD still comes first,
+  and this runs only where the microdata parser used to give up. Pinned by
+  `microdata-cheesecakefactory-jambalaya-pasta.html` (both platforms) and the
+  corpus's `Micro` rows.
 
 iOS has no HTML parser, so its twin brings a small, forgiving element tree
 (`HtmlTree`: void and raw-text elements, comments, and implied `</p>` and
