@@ -147,7 +147,7 @@ class HomeScreenWalkthroughTest : WalkthroughBase() {
             systemTap("Search", 1000, fallback = "540 420") // the picker opens on Featured: the app is found by name
             shell("input text Recipe")
             Thread.sleep(1500)
-            systemTap("Pith", scrollable = true)
+            systemTap("Recipe Clipper", scrollable = true)
             systemTap(name, 1500, scrollable = true, exact = true) // the preview, not the row's "Tonight, Groceries"
             systemTap("Add $name widget", 3000)
         }

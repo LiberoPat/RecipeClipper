@@ -90,8 +90,8 @@ class SettingsProTest {
         entitlements.state.value = UnlockState(unlocked = true)
         val vm = vmWithAnExtra()
         compose.setContent { SettingsScreen(onBack = {}, onOpenSection = {}, onOpenDeveloperSettings = {}, viewModel = vm) }
-        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Pith Pro"))
-        compose.onNode(hasText("Pith Pro") and hasText("Unlocked") and hasClickAction()).assertIsDisplayed()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Recipe Clipper Pro"))
+        compose.onNode(hasText("Recipe Clipper Pro") and hasText("Unlocked") and hasClickAction()).assertIsDisplayed()
     }
 
     @Test

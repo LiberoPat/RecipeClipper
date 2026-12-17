@@ -3959,7 +3959,7 @@ text, never from prose alone, and never save it unchecked. Behind `articleRecipe
 - **iOS share extension:** it can't open the editor, so, like shared text (#306), it leaves all it
   read for the app (`PendingArticle`: `pending_article`, `pending_article_at`, 10 minutes, taken
   once, cleared by any later share) and says "This page writes its recipe inside an article. Open
-  Pith to check it before it's saved."; the app, becoming active, opens the editor on the one, or
+  Recipe Clipper to check it before it's saved."; the app, becoming active, opens the editor on the one, or
   the chooser over several, in Recipes. The extension reads the flag from the app's mirror
   (`article_recipes_on`).
 
@@ -6795,15 +6795,15 @@ takes its place. `proUnlock` off: `freeTier` and `oneCookbook` decide exactly as
     key, so Reset clears it): on, Pro counts as bought with no store. It can only add Pro; a real
     purchase on a test account can't be switched off from there.
   - **Release setup still to wire** (the owner's, #18 and #22): the one-time product in Play Console
-    and the non-consumable in App Store Connect, both `unlimited_recipes` (display name "Pith Pro";
+    and the non-consumable in App Store Connect, both `unlimited_recipes` (display name "Recipe Clipper Pro";
     price is the owner's call, never written in the app), **Family Sharing turned on** for the iOS
     product, and the Play license testers. Restore purchases is already there on both (Play's fresh
     `queryPurchasesAsync`, `AppStore.sync()`). Until the products exist a purchase answers "Couldn't
     reach the store".
 - **The Pro screen** (Android `ui/pro/ProScreen` with `ProViewModel`, iOS `UI/Pro`): Settings' Pro
   page (`settings/pro`; iOS `Route.settingsSection(.pro)`), **listed only while `ProExtras.all` isn't
-  empty (it is empty: no row, no screen)**. The badge, then "Pith Pro", "Extras for planning your week.
-  Everything else in Pith stays free.", the extras each with a line (`ProState.available`), "One-time purchase, never a
+  empty (it is empty: no row, no screen)**. The badge, then "Recipe Clipper Pro", "Extras for planning your week.
+  Everything else in Recipe Clipper stays free.", the extras each with a line (`ProState.available`), "One-time purchase, never a
   subscription.", **Unlock Pro** (the store's price after it, "Unlock Pro for €3.49", only once the
   store has given one; no figure otherwise), **Restore purchases**, the pending or failed line (#107's
   words), and "Free. No ads. No account. No subscription." Bought, the button gives way to "Pro is
@@ -6839,7 +6839,7 @@ shopping help (#365), alternate icons and themes and sync were to be Pro when bu
 2026-11-23 decision reserves Pro for future AI features, so those are the owner's call again.
 
 **Strings.** 19 new keys in six languages on both platforms (`pro_*`; drafts for a native speaker in
-`docs/translations.md`). "Pro" and "Pith Pro" are kept as names in every language. 10 of them went
+`docs/translations.md`). "Pro" and "Recipe Clipper Pro" are kept as names in every language. 10 of them went
 with the gates (2026-11-23): the four extras' titles and lines (`pro_feature_*`) and the two locked lines
 (`pro_teaser_fresh`, `pro_teaser_plan`); the other nine stay for the Pro screen.
 
@@ -6958,49 +6958,38 @@ apart from the steps, below the method, unnumbered, and out of cook mode. Behind
   `EditRecipeTipsViewModelTest` / `EditRecipeTipsTests`; `RecipeTipsScreenTest` (Robolectric: the
   section, and none of it in cook mode); `MigrationTest.migration19To20…` (device only).
 
-## Pith (#414, 2026-11-20)
+## The name: Pith, then Recipe Clipper again (#414, 2026-11-20 → 2026-12-17)
 
-The app is **Pith**, subtitle **"Skip the story. Cook."** (owner, 2026-11-19), with the
-1 Ribbon icon (#360). The Week tab is **Plan**, in the same change: the rest of the app
-already said "plan" (Add to plan, Plan my week, Remove from the plan). Before shipping (the
-owner's): the pending PITH trademark application (USPTO 50168836) and the domains
-(pithrecipes.com, pith.recipes). The store text is in `docs/store-listing.md`.
+From 2026-11-20 the app was called **Pith** (subtitle "Skip the story. Cook."); on 2026-12-17
+the owner took the name back to **Recipe Clipper**, which says what the app does without help
+(Pith needed "Clip recipe to Pith" in share sheets and selection menus). The **Plan** tab from
+the same change stays: the rest of the app already said "plan" (Add to plan, Plan my week).
 
-- **Pith is the name; where the app is offered as an action it says what it does** (owner,
-  2026-11-20: "Pith" alone didn't say it). Android's link/text share target and text-selection
-  entry are `share_target_label`, "Clip recipe to Pith"; iOS's share extension is "Clip Recipe"
-  (`RecipeClipperShare/InfoPlist.xcstrings`), under the Pith icon. Six languages each.
-- **What the cook sees changed.** Android `app_name` (the launcher, the widgets' empty title)
-  and `home_title`; iOS `CFBundleDisplayName` for the app and the widgets (which also name the
-  Live Activity), the iCloud Drive folder's name in Files (`NSUbiquitousContainerName`; Files
-  shows it after a build with a new `CURRENT_PROJECT_VERSION`), and the file type's name ("Pith
-  file"). Every string that said "Recipe Clipper", in six languages on both platforms (a name
-  isn't translated): the Home hint, the share extension's cards, Ask an AI's and Change a
-  recipe's intros, Send as file, the backup errors and prompts, the notifications-off line.
-  The file a shared recipe falls back to is `Pith.recipeclipper`; an export is
-  `pith-YYYY-MM-DD.json` (or `.zip`); the automatic copy is `pith-backup-….zip`. The site report
-  (English by design) says "Pith found no recipe on this page."; a calendar file's `PRODID` is
-  `-//Pith//Meal plan//EN`.
-- **What data depends on never changed:** the package and bundle ids
-  (`com.liberopat.recipeclipper`, `.share`, `.widgets`), the App Group and the iCloud container
-  ids, `recipe_clipper.db`, `unit_preferences`, every settings key, the backup format
-  (`"format": "recipe-clipper-backup"`), the `.recipeclipper` extension, its MIME type and UTI,
-  the `recipeclipper://` scheme, a calendar entry's `UID` (`…@recipe-clipper`, so a calendar
-  that imported a week before doesn't double it), and code names (packages, classes, the
-  `RecipeClipper` targets, the log tag).
-- **Old automatic copies are still the app's own.** `AutoBackupPolicy` (both platforms) takes
-  `recipe-clipper-backup-…` and `pith-backup-…` alike, and keeps the newest three by the time in
-  the name, not the name ("recipe-…" sorts after "pith-…", so name order would keep the old
-  ones forever and delete each new copy).
-- **Plan.** `tab_week` is the tab, the Plan screen's title and the Settings section ("Settings →
-  Plan"): Plan, Plan, Planning, Plan, Piano, Plano, each the word the language's "Add to plan"
-  already used (`docs/translations.md`). The tab named as a place changed with it ("Open Plan",
-  "planned on its day in Plan", "from Plan"). "Week" as a stretch of days stays: the Week/Month
-  toggle, This week, Shop for this week, Save week as menu, Plan my week. Routes (`week/…`),
-  `Tab.WEEK` / `AppTab.week` and their stored names, the `settings/week` route, settings keys and
-  code identifiers stay `week`.
-- **Tests** match the new labels (`AppShellTest`, the walkthroughs, the iOS UI tests' `tab("Plan")`
-  and `buttons["Plan"]`); `AutoBackupPolicyTest(s)` pins the old prefix's copies.
+- **What the cook sees is "Recipe Clipper" again,** with the pre-Pith wording restored in each
+  language: Android `app_name` and `home_title`; iOS `CFBundleDisplayName` for the app, the
+  widgets (which name the Live Activity) and the share extension; the iCloud Drive folder
+  (`NSUbiquitousContainerName`; Files shows a new name only after a build with a new
+  `CURRENT_PROJECT_VERSION`); the file type ("Recipe Clipper file"); every string, six languages
+  on both platforms ("Recipe-Clipper-Export" in German, "o Recipe Clipper" in Portuguese). The
+  share target and the text-selection entry are the app's name again (no `share_target_label`,
+  no share-extension `InfoPlist.xcstrings`). Exports are `recipe-clipper-YYYY-MM-DD.json` (or
+  `.zip`), a shared file's fallback name `Recipe Clipper.recipeclipper`, the automatic copy
+  `recipe-clipper-backup-….zip`, the site report "Recipe Clipper found no recipe…", the
+  calendar `PRODID` `-//Recipe Clipper//Meal plan//EN`. Pro is "Recipe Clipper Pro".
+- **Copies written as Pith are still the app's own.** `AutoBackupPolicy` (both platforms) takes
+  `recipe-clipper-backup-…` and `pith-backup-…` alike and keeps the newest three by the time in
+  the name, never the name (by name, `pith-…` sorts before either generation of
+  `recipe-clipper-…`). Import never looked at a file's name, so `pith-….json`/`.zip` exports open
+  as before.
+- **What data depends on never changed, either way:** the package and bundle ids, the App Group
+  and iCloud container ids, `recipe_clipper.db`, `unit_preferences` and every settings key, the
+  backup format, the `.recipeclipper` extension, MIME type and UTI, the `recipeclipper://`
+  scheme, a calendar entry's `UID` (`…@recipe-clipper`), the `pith_recipe=<n>` parameter on a
+  later article recipe's saved link (#435's dedupe key, in stored `sourceUrl`s), and code names.
+- **Plan.** `tab_week` is the tab, the Plan screen's title and the Settings section: Plan, Plan,
+  Planning, Plan, Piano, Plano (`docs/translations.md`), and the tab named as a place with it
+  ("Open Plan"). "Week" as a stretch of days stays (the Week/Month toggle, This week, Plan my
+  week). Routes (`week/…`), `Tab.WEEK` / `AppTab.week`, `settings/week` and code stay `week`.
 
 ## Visual identity: Market (owner's pick, 2026-11-22)
 

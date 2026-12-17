@@ -35,10 +35,10 @@ enum AutoBackupPolicy {
     /// Settings nudges when the last copy is older than this and nothing is copying.
     static let nudgeAfterMs: Int64 = 30 * 24 * 60 * 60 * 1000
 
-    /// Pith's copies (#414). Those written before the rename (`recipe-clipper-backup-…`) are
-    /// still the app's own: kept or cleared with the new ones, by their time.
-    static let filePrefix = "pith-backup-"
-    private static let oldFilePrefix = "recipe-clipper-backup-"
+    /// The app's copies. Those written while it was called Pith (#414, until 2026-12-17:
+    /// `pith-backup-…`) are still its own: kept or cleared with the new ones, by their time.
+    static let filePrefix = "recipe-clipper-backup-"
+    private static let pithFilePrefix = "pith-backup-"
 
     /// The automatic copy is actually being kept: on, and somewhere to put it.
     static func isWorking(_ record: AutoBackupRecord, _ destination: BackupDestination) -> Bool {
@@ -71,7 +71,7 @@ enum AutoBackupPolicy {
         !libraryEmpty && record.enabled && !record.folderPromptDone && destination == .notChosen
     }
 
-    /// `pith-backup-2026-09-26-1430.zip`, in the phone's time zone: sorts by time.
+    /// `recipe-clipper-backup-2026-09-26-1430.zip`, in the phone's time zone: sorts by time.
     static func fileName(now: Int64, timeZone: TimeZone = .current) -> String {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
@@ -87,9 +87,9 @@ enum AutoBackupPolicy {
 
     /// The app's own copies beyond the newest `keep`, never `written` and never anything else.
     static func toDelete(existing: [String], written: String) -> [String] {
-        // Newest by the time in the name, not the name: the old prefix mustn't sort as newer.
+        // Newest by the time in the name, not the name: "recipe-clipper-" and "pith-" mustn't decide.
         func stamp(_ name: String) -> Substring {
-            name.dropFirst(name.hasPrefix(filePrefix) ? filePrefix.count : oldFilePrefix.count)
+            name.dropFirst(name.hasPrefix(filePrefix) ? filePrefix.count : pithFilePrefix.count)
         }
         let ours = Array(Set(existing.filter(isBackupFile))).sorted {
             stamp($0) != stamp($1) ? stamp($0) > stamp($1) : $0 > $1
