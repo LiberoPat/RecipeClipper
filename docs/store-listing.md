@@ -1,31 +1,31 @@
 # Store listing
 
-The text for the App Store and Google Play (#414: the name; #413: the pricing line). Nothing
+The text for the App Store and Google Play (#413: the pricing line). Nothing
 here is uploaded yet; it is entered by hand in App Store Connect and the Play Console when the
 listings are made (`docs/release.md`). Keep each field within its limit (counted in
 characters, shown beside it) and say only what the shipped app does.
 
-**Before it goes in:** the owner checks the pending PITH trademark application (USPTO serial
-50168836) and registers pithrecipes.com and pith.recipes. While #413's Pro unlock isn't built,
+**Before it goes in:** the name must be free on each store (#21); if "Recipe Clipper" is
+taken, the owner picks the variant. While #413's Pro unlock isn't built,
 leave out the Pro paragraph and keep "Free. No ads. No account. No subscription."
 
 ## App Store
 
 | Field | Text | Limit |
 |---|---|---|
-| Name | Pith | 4 / 30 |
+| Name | Recipe Clipper | 14 / 30 |
 | Subtitle | Skip the story. Cook. | 21 / 30 |
 | Promotional text | Share a recipe link from any app and get just the recipe: ingredients, steps, times and servings. Free. No ads. No account. No subscription. | 140 / 170 |
-| Keywords | recipe,clipper,cooking,meal plan,grocery list,pantry,cookbook,ingredients,cook mode,recipes | 91 / 100 |
+| Keywords | cooking,meal plan,grocery list,pantry,cookbook,ingredients,cook mode,recipes,kitchen | 84 / 100 |
 
 ## Google Play
 
 | Field | Text | Limit |
 |---|---|---|
-| Title | Pith: Just the recipe | 21 / 30 |
+| Title | Recipe Clipper | 14 / 30 |
 | Short description | Skip the story. Cook. Just the recipe from any link. No ads, no account. | 72 / 80 |
 
-("Pith" alone is the fallback title if Play rejects the colon form.)
+("Recipe Clipper: Just the recipe" would be 31, one over Play's limit.)
 
 ## Description (both stores)
 
@@ -33,7 +33,7 @@ Up to 4,000 characters on each store.
 
 > **Skip the story. Cook.**
 >
-> Share a recipe link from your browser or any app, and Pith shows just the recipe:
+> Share a recipe link from your browser or any app, and Recipe Clipper shows just the recipe:
 > the ingredients, the steps, the times and the servings. No life story, no ads, no pop-ups.
 >
 > **Free. No ads. No account. No subscription.**

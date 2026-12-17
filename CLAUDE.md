@@ -1,9 +1,8 @@
 # CLAUDE.md
 
-Pith ("Skip the story. Cook.", #414; Recipe Clipper in code, ids and data
-names, which never change): share a recipe link from any app and get just the
-recipe (ingredients, steps, times, servings), with none of the story, ads or
-SEO filler.
+Recipe Clipper: share a recipe link from any app and get just the recipe
+(ingredients, steps, times, servings), with none of the story, ads or SEO
+filler.
 
 - **Android** (`app/`): Kotlin, Jetpack Compose, single Activity. MVVM +
   repository, Hilt, Room, Compose Navigation. minSdk 26 (for ML Kit GenAI,

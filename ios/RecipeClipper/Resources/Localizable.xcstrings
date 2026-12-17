@@ -3014,37 +3014,37 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "That file was made by a newer version of Pith (format %lld). Update the app to import it."
+            "value" : "That file was made by a newer version of Recipe Clipper (format %lld). Update the app to import it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ese archivo se creó con una versión más reciente de Pith (formato %lld). Actualiza la app para importarlo."
+            "value" : "Ese archivo se creó con una versión más reciente de Recipe Clipper (formato %lld). Actualiza la app para importarlo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce fichier a été créé avec une version plus récente de Pith (format %lld). Mettez à jour l'appli pour l'importer."
+            "value" : "Ce fichier a été créé avec une version plus récente de Recipe Clipper (format %lld). Mettez à jour l'appli pour l'importer."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese Datei wurde mit einer neueren Version von Pith erstellt (Format %lld). Aktualisiere die App, um sie zu importieren."
+            "value" : "Diese Datei wurde mit einer neueren Version von Recipe Clipper erstellt (Format %lld). Aktualisiere die App, um sie zu importieren."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quel file è stato creato con una versione più recente di Pith (formato %lld). Aggiorna l'app per importarlo."
+            "value" : "Quel file è stato creato con una versione più recente di Recipe Clipper (formato %lld). Aggiorna l'app per importarlo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esse arquivo foi criado com uma versão mais recente do Pith (formato %lld). Atualize o app para importá-lo."
+            "value" : "Esse arquivo foi criado com uma versão mais recente do Recipe Clipper (formato %lld). Atualize o app para importá-lo."
           }
         }
       }
@@ -3055,37 +3055,37 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "That file isn't a Pith export."
+            "value" : "That file isn't a Recipe Clipper export."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ese archivo no es una exportación de Pith."
+            "value" : "Ese archivo no es una exportación de Recipe Clipper."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce fichier n'est pas une exportation Pith."
+            "value" : "Ce fichier n'est pas une exportation Recipe Clipper."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese Datei ist kein Pith-Export."
+            "value" : "Diese Datei ist kein Recipe-Clipper-Export."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quel file non è un'esportazione di Pith."
+            "value" : "Quel file non è un'esportazione di Recipe Clipper."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esse arquivo não é uma exportação do Pith."
+            "value" : "Esse arquivo não é uma exportação do Recipe Clipper."
           }
         }
       }
@@ -5244,37 +5244,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extras für die Planung deiner Woche. Alles andere in Pith bleibt kostenlos."
+            "value" : "Extras für die Planung deiner Woche. Alles andere in Recipe Clipper bleibt kostenlos."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extras for planning your week. Everything else in Pith stays free."
+            "value" : "Extras for planning your week. Everything else in Recipe Clipper stays free."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extras para planificar tu semana. Todo lo demás de Pith sigue siendo gratis."
+            "value" : "Extras para planificar tu semana. Todo lo demás de Recipe Clipper sigue siendo gratis."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Des extras pour planifier votre semaine. Tout le reste de Pith reste gratuit."
+            "value" : "Des extras pour planifier votre semaine. Tout le reste de Recipe Clipper reste gratuit."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extra per pianificare la settimana. Tutto il resto di Pith resta gratuito."
+            "value" : "Extra per pianificare la settimana. Tutto il resto di Recipe Clipper resta gratuito."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extras para planejar sua semana. Todo o resto do Pith continua grátis."
+            "value" : "Extras para planejar sua semana. Todo o resto do Recipe Clipper continua grátis."
           }
         }
       }
@@ -5367,37 +5367,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pith Pro"
+            "value" : "Recipe Clipper Pro"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pith Pro"
+            "value" : "Recipe Clipper Pro"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pith Pro"
+            "value" : "Recipe Clipper Pro"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pith Pro"
+            "value" : "Recipe Clipper Pro"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pith Pro"
+            "value" : "Recipe Clipper Pro"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pith Pro"
+            "value" : "Recipe Clipper Pro"
           }
         }
       }
@@ -12779,37 +12779,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oder teile einen Link aus einer beliebigen App mit Pith."
+            "value" : "Oder teile einen Link aus einer beliebigen App mit Recipe Clipper."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Or share a link to Pith from any app."
+            "value" : "Or share a link to Recipe Clipper from any app."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O comparte un enlace con Pith desde cualquier app."
+            "value" : "O comparte un enlace con Recipe Clipper desde cualquier app."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ou partagez un lien vers Pith depuis n'importe quelle appli."
+            "value" : "Ou partagez un lien vers Recipe Clipper depuis n'importe quelle appli."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oppure condividi un link con Pith da qualsiasi app."
+            "value" : "Oppure condividi un link con Recipe Clipper da qualsiasi app."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ou compartilhe um link com o Pith de qualquer app."
+            "value" : "Ou compartilhe um link com o Recipe Clipper de qualquer app."
           }
         }
       }
@@ -15952,37 +15952,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese Seite schreibt ihr Rezept in einem Artikel aus. Öffne Pith, um es zu prüfen, bevor es gespeichert wird."
+            "value" : "Diese Seite schreibt ihr Rezept in einem Artikel aus. Öffne Recipe Clipper, um es zu prüfen, bevor es gespeichert wird."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This page writes its recipe inside an article. Open Pith to check it before it's saved."
+            "value" : "This page writes its recipe inside an article. Open Recipe Clipper to check it before it's saved."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta página escribe su receta dentro de un artículo. Abre Pith para revisarla antes de guardarla."
+            "value" : "Esta página escribe su receta dentro de un artículo. Abre Recipe Clipper para revisarla antes de guardarla."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cette page écrit sa recette dans un article. Ouvrez Pith pour la vérifier avant de l'enregistrer."
+            "value" : "Cette page écrit sa recette dans un article. Ouvrez Recipe Clipper pour la vérifier avant de l'enregistrer."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Questa pagina scrive la sua ricetta dentro un articolo. Apri Pith per controllarla prima di salvarla."
+            "value" : "Questa pagina scrive la sua ricetta dentro un articolo. Apri Recipe Clipper per controllarla prima di salvarla."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta página escreve a receita dentro de um artigo. Abra o Pith para conferir antes de salvar."
+            "value" : "Esta página escreve a receita dentro de um artigo. Abra o Recipe Clipper para conferir antes de salvar."
           }
         }
       }
@@ -15993,37 +15993,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffne Pith, um unbegrenzt viele Rezepte freizuschalten."
+            "value" : "Öffne Recipe Clipper, um unbegrenzt viele Rezepte freizuschalten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Pith to unlock unlimited recipes."
+            "value" : "Open Recipe Clipper to unlock unlimited recipes."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Pith para desbloquear recetas ilimitadas."
+            "value" : "Abre Recipe Clipper para desbloquear recetas ilimitadas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrez Pith pour débloquer les recettes illimitées."
+            "value" : "Ouvrez Recipe Clipper pour débloquer les recettes illimitées."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apri Pith per sbloccare le ricette illimitate."
+            "value" : "Apri Recipe Clipper per sbloccare le ricette illimitate."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra o Pith para desbloquear receitas ilimitadas."
+            "value" : "Abra o Recipe Clipper para desbloquear receitas ilimitadas."
           }
         }
       }
@@ -17784,37 +17784,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffne Pith zum Kochen."
+            "value" : "Öffne Recipe Clipper zum Kochen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Pith to cook."
+            "value" : "Open Recipe Clipper to cook."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Pith para cocinar."
+            "value" : "Abre Recipe Clipper para cocinar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrez Pith pour cuisiner."
+            "value" : "Ouvrez Recipe Clipper pour cuisiner."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apri Pith per cucinare."
+            "value" : "Apri Recipe Clipper per cucinare."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra o Pith para cozinhar."
+            "value" : "Abra o Recipe Clipper para cozinhar."
           }
         }
       }
@@ -17907,37 +17907,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffne Pith, um das aus diesem Foto gelesene Rezept zu prüfen. Es wartet dort noch ein paar Minuten auf dich."
+            "value" : "Öffne Recipe Clipper, um das aus diesem Foto gelesene Rezept zu prüfen. Es wartet dort noch ein paar Minuten auf dich."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Pith to check the recipe read from this photo. It's waiting there for the next few minutes."
+            "value" : "Open Recipe Clipper to check the recipe read from this photo. It's waiting there for the next few minutes."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Pith para revisar la receta leída de esta foto. Te espera allí durante los próximos minutos."
+            "value" : "Abre Recipe Clipper para revisar la receta leída de esta foto. Te espera allí durante los próximos minutos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrez Pith pour vérifier la recette lue sur cette photo. Elle vous y attend pendant quelques minutes."
+            "value" : "Ouvrez Recipe Clipper pour vérifier la recette lue sur cette photo. Elle vous y attend pendant quelques minutes."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apri Pith per controllare la ricetta letta da questa foto. Resterà lì ad aspettarti per qualche minuto."
+            "value" : "Apri Recipe Clipper per controllare la ricetta letta da questa foto. Resterà lì ad aspettarti per qualche minuto."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra o Pith para conferir a receita lida desta foto. Ela fica disponível lá por alguns minutos."
+            "value" : "Abra o Recipe Clipper para conferir a receita lida desta foto. Ela fica disponível lá por alguns minutos."
           }
         }
       }
@@ -17948,37 +17948,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffne Pith, um das Rezept aus diesem Text zu prüfen. Es wartet dort noch ein paar Minuten auf dich."
+            "value" : "Öffne Recipe Clipper, um das Rezept aus diesem Text zu prüfen. Es wartet dort noch ein paar Minuten auf dich."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Pith to check the recipe from this text. It's waiting there for the next few minutes."
+            "value" : "Open Recipe Clipper to check the recipe from this text. It's waiting there for the next few minutes."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Pith para revisar la receta de este texto. Te espera allí durante los próximos minutos."
+            "value" : "Abre Recipe Clipper para revisar la receta de este texto. Te espera allí durante los próximos minutos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrez Pith pour vérifier la recette de ce texte. Elle vous y attend pendant quelques minutes."
+            "value" : "Ouvrez Recipe Clipper pour vérifier la recette de ce texte. Elle vous y attend pendant quelques minutes."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apri Pith per controllare la ricetta di questo testo. Resterà lì ad aspettarti per qualche minuto."
+            "value" : "Apri Recipe Clipper per controllare la ricetta di questo testo. Resterà lì ad aspettarti per qualche minuto."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra o Pith para conferir a receita deste texto. Ela fica disponível lá por alguns minutos."
+            "value" : "Abra o Recipe Clipper para conferir a receita deste texto. Ela fica disponível lá por alguns minutos."
           }
         }
       }
@@ -17989,37 +17989,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffne Pith, um deine Woche zu prüfen. Sie wartet dort noch ein paar Minuten auf dich."
+            "value" : "Öffne Recipe Clipper, um deine Woche zu prüfen. Sie wartet dort noch ein paar Minuten auf dich."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Pith to review your week. It's waiting there for the next few minutes."
+            "value" : "Open Recipe Clipper to review your week. It's waiting there for the next few minutes."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Pith para revisar tu semana. Te espera allí durante los próximos minutos."
+            "value" : "Abre Recipe Clipper para revisar tu semana. Te espera allí durante los próximos minutos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ouvrez Pith pour vérifier votre semaine. Elle vous y attend pendant quelques minutes."
+            "value" : "Ouvrez Recipe Clipper pour vérifier votre semaine. Elle vous y attend pendant quelques minutes."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apri Pith per controllare la tua settimana. Resterà lì ad aspettarti per qualche minuto."
+            "value" : "Apri Recipe Clipper per controllare la tua settimana. Resterà lì ad aspettarti per qualche minuto."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra o Pith para conferir sua semana. Ela fica esperando lá pelos próximos minutos."
+            "value" : "Abra o Recipe Clipper para conferir sua semana. Ela fica esperando lá pelos próximos minutos."
           }
         }
       }
@@ -19440,37 +19440,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pith"
+            "value" : "Recipe Clipper"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pith"
+            "value" : "Recipe Clipper"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pith"
+            "value" : "Recipe Clipper"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pith"
+            "value" : "Recipe Clipper"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pith"
+            "value" : "Recipe Clipper"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pith"
+            "value" : "Recipe Clipper"
           }
         }
       }
@@ -24825,37 +24825,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mitteilungen sind für Pith ausgeschaltet. Erlaube sie in den Einstellungen, um Erinnerungen zu erhalten."
+            "value" : "Mitteilungen sind für Recipe Clipper ausgeschaltet. Erlaube sie in den Einstellungen, um Erinnerungen zu erhalten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Notifications are off for Pith. Allow them in the system settings to get reminders."
+            "value" : "Notifications are off for Recipe Clipper. Allow them in the system settings to get reminders."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las notificaciones están desactivadas para Pith. Actívalas en los ajustes del sistema para recibir avisos."
+            "value" : "Las notificaciones están desactivadas para Recipe Clipper. Actívalas en los ajustes del sistema para recibir avisos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les notifications sont désactivées pour Pith. Autorisez-les dans les réglages du système pour recevoir des rappels."
+            "value" : "Les notifications sont désactivées pour Recipe Clipper. Autorisez-les dans les réglages du système pour recevoir des rappels."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le notifiche sono disattivate per Pith. Consentile nelle impostazioni di sistema per ricevere i promemoria."
+            "value" : "Le notifiche sono disattivate per Recipe Clipper. Consentile nelle impostazioni di sistema per ricevere i promemoria."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "As notificações estão desativadas para o Pith. Permita-as nos Ajustes para receber lembretes."
+            "value" : "As notificações estão desativadas para o Recipe Clipper. Permita-as nos Ajustes para receber lembretes."
           }
         }
       }
@@ -27313,37 +27313,37 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keeps a copy of everything, photos included, in the Pith folder in iCloud Drive, and refreshes it after changes"
+            "value" : "Keeps a copy of everything, photos included, in the Recipe Clipper folder in iCloud Drive, and refreshes it after changes"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Guarda una copia de todo, fotos incluidas, en la carpeta Pith de iCloud Drive, y la actualiza tras cada cambio"
+            "value" : "Guarda una copia de todo, fotos incluidas, en la carpeta Recipe Clipper de iCloud Drive, y la actualiza tras cada cambio"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Garde une copie de tout, photos comprises, dans le dossier Pith d'iCloud Drive, et la met à jour après chaque modification"
+            "value" : "Garde une copie de tout, photos comprises, dans le dossier Recipe Clipper d'iCloud Drive, et la met à jour après chaque modification"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Legt eine Kopie von allem, Fotos inklusive, im Ordner „Pith“ in iCloud Drive ab und hält sie nach Änderungen aktuell"
+            "value" : "Legt eine Kopie von allem, Fotos inklusive, im Ordner „Recipe Clipper“ in iCloud Drive ab und hält sie nach Änderungen aktuell"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tiene una copia di tutto, foto comprese, nella cartella Pith di iCloud Drive, e la aggiorna dopo ogni modifica"
+            "value" : "Tiene una copia di tutto, foto comprese, nella cartella Recipe Clipper di iCloud Drive, e la aggiorna dopo ogni modifica"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantém uma cópia de tudo, fotos incluídas, na pasta Pith do iCloud Drive, e a atualiza depois de cada mudança"
+            "value" : "Mantém uma cópia de tudo, fotos incluídas, na pasta Recipe Clipper do iCloud Drive, e a atualiza depois de cada mudança"
           }
         }
       }
@@ -29869,37 +29869,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reddit hat der App den Zugriff auf diesen Beitrag verweigert. Öffne Pith: Dort ist der Beitrag geöffnet, und du kannst das Rezept markieren."
+            "value" : "Reddit hat der App den Zugriff auf diesen Beitrag verweigert. Öffne Recipe Clipper: Dort ist der Beitrag geöffnet, und du kannst das Rezept markieren."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reddit didn't let the app read this post. Open Pith: the post will be open there, to select the recipe."
+            "value" : "Reddit didn't let the app read this post. Open Recipe Clipper: the post will be open there, to select the recipe."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reddit no dejó que la app leyera esta publicación. Abre Pith: la publicación estará abierta allí para seleccionar la receta."
+            "value" : "Reddit no dejó que la app leyera esta publicación. Abre Recipe Clipper: la publicación estará abierta allí para seleccionar la receta."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reddit n'a pas laissé l'appli lire cette publication. Ouvrez Pith : elle y sera ouverte pour que vous sélectionniez la recette."
+            "value" : "Reddit n'a pas laissé l'appli lire cette publication. Ouvrez Recipe Clipper : elle y sera ouverte pour que vous sélectionniez la recette."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reddit non ha permesso all'app di leggere questo post. Apri Pith: lì troverai il post aperto, per selezionare la ricetta."
+            "value" : "Reddit non ha permesso all'app di leggere questo post. Apri Recipe Clipper: lì troverai il post aperto, per selezionare la ricetta."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Reddit não deixou o app ler este post. Abra o Pith: o post estará aberto lá para você selecionar a receita."
+            "value" : "O Reddit não deixou o app ler este post. Abra o Recipe Clipper: o post estará aberto lá para você selecionar a receita."
           }
         }
       }
@@ -31826,37 +31826,37 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A copy someone can open in Pith"
+            "value" : "A copy someone can open in Recipe Clipper"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Una copia que se puede abrir en Pith"
+            "value" : "Una copia que se puede abrir en Recipe Clipper"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Une copie à ouvrir dans Pith"
+            "value" : "Une copie à ouvrir dans Recipe Clipper"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eine Kopie zum Öffnen in Pith"
+            "value" : "Eine Kopie zum Öffnen in Recipe Clipper"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Una copia da aprire in Pith"
+            "value" : "Una copia da aprire in Recipe Clipper"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uma cópia para alguém abrir no Pith"
+            "value" : "Uma cópia para alguém abrir no Recipe Clipper"
           }
         }
       }
@@ -34342,37 +34342,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kopiere einen Prompt in eine beliebige Chat-App. Teile die Antwort mit Pith oder kopiere sie und tippe auf „Antwort einfügen“, dann öffnet sie sich hier zum Prüfen."
+            "value" : "Kopiere einen Prompt in eine beliebige Chat-App. Teile die Antwort mit Recipe Clipper oder kopiere sie und tippe auf „Antwort einfügen“, dann öffnet sie sich hier zum Prüfen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copy a prompt into any chat app. Share the answer back to Pith, or copy it and tap Paste the answer, and it opens here for you to check."
+            "value" : "Copy a prompt into any chat app. Share the answer back to Recipe Clipper, or copy it and tap Paste the answer, and it opens here for you to check."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copia un prompt en cualquier app de chat. Comparte la respuesta con Pith, o cópiala y toca Pegar la respuesta, y se abrirá aquí para que la revises."
+            "value" : "Copia un prompt en cualquier app de chat. Comparte la respuesta con Recipe Clipper, o cópiala y toca Pegar la respuesta, y se abrirá aquí para que la revises."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copiez un prompt dans n'importe quelle appli de chat. Partagez la réponse avec Pith, ou copiez-la et touchez Coller la réponse : elle s'ouvre ici pour que vous la vérifiiez."
+            "value" : "Copiez un prompt dans n'importe quelle appli de chat. Partagez la réponse avec Recipe Clipper, ou copiez-la et touchez Coller la réponse : elle s'ouvre ici pour que vous la vérifiiez."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copia un prompt in qualsiasi app di chat. Condividi la risposta con Pith, oppure copiala e tocca Incolla la risposta, e si apre qui per controllarla."
+            "value" : "Copia un prompt in qualsiasi app di chat. Condividi la risposta con Recipe Clipper, oppure copiala e tocca Incolla la risposta, e si apre qui per controllarla."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copie um prompt em qualquer app de chat. Compartilhe a resposta com o Pith, ou copie-a e toque em Colar a resposta, e ela abre aqui para você conferir."
+            "value" : "Copie um prompt em qualquer app de chat. Compartilhe a resposta com o Recipe Clipper, ou copie-a e toque em Colar a resposta, e ela abre aqui para você conferir."
           }
         }
       }
@@ -35244,37 +35244,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kopiere einen Prompt mit diesem Rezept und deinem Wunsch in einen KI-Chat. Teile die Antwort mit Pith, um sie zu prüfen."
+            "value" : "Kopiere einen Prompt mit diesem Rezept und deinem Wunsch in einen KI-Chat. Teile die Antwort mit Recipe Clipper, um sie zu prüfen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copy a prompt with this recipe and your request into any AI chat. Share the answer back to Pith to check it."
+            "value" : "Copy a prompt with this recipe and your request into any AI chat. Share the answer back to Recipe Clipper to check it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copia un prompt con esta receta y tu petición en cualquier chat de IA. Comparte la respuesta con Pith para revisarla."
+            "value" : "Copia un prompt con esta receta y tu petición en cualquier chat de IA. Comparte la respuesta con Recipe Clipper para revisarla."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copiez un prompt avec cette recette et votre demande dans n'importe quel chat d'IA. Partagez la réponse avec Pith pour la vérifier."
+            "value" : "Copiez un prompt avec cette recette et votre demande dans n'importe quel chat d'IA. Partagez la réponse avec Recipe Clipper pour la vérifier."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copia un prompt con questa ricetta e la tua richiesta in una chat di IA. Condividi la risposta con Pith per controllarla."
+            "value" : "Copia un prompt con questa ricetta e la tua richiesta in una chat di IA. Condividi la risposta con Recipe Clipper per controllarla."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copie um prompt com esta receita e o seu pedido em qualquer chat de IA. Compartilhe a resposta com o Pith para conferir."
+            "value" : "Copie um prompt com esta receita e o seu pedido em qualquer chat de IA. Compartilhe a resposta com o Recipe Clipper para conferir."
           }
         }
       }

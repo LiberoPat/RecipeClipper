@@ -10,7 +10,7 @@ final class ProUITests: RecipeUITestCase {
         launch(flags: ["proUnlock"])
         openSettings()
         assertAbsent(settingsRow("pro"), "the Pro row")
-        assertAbsent(app.staticTexts["Pith Pro"], "the Pro page's title")
+        assertAbsent(app.staticTexts["Recipe Clipper Pro"], "the Pro page's title")
     }
 
     func testTodaysSkipHasNoBadgeAndOpensItsSheet() {
@@ -22,7 +22,7 @@ final class ProUITests: RecipeUITestCase {
         XCTAssertFalse(skip.label.contains("Pro"), "no badge on Skip: \(skip.label)")
         skip.tap()
         require(app.staticTexts["Skip Miso Soup"], "the Skip sheet")
-        assertAbsent(app.staticTexts["Pith Pro"], "the Pro screen")
+        assertAbsent(app.staticTexts["Recipe Clipper Pro"], "the Pro screen")
         require(app.buttons["skipRemove"], "Remove from the plan")
     }
 }
