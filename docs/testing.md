@@ -47,6 +47,14 @@ not to undo:
   whatever class runs then (Groceries opens shard 1), and finding then tapping
   Undo took past ten seconds. The screen itself idles at once and its tree is
   small. A test of the window's end (`testADeleteWithoutUndoStands`) never holds.
+  `PantryUITests.testSelectThreeRemoveAndUndo` holds too (#473: ten seconds of
+  queries between the snackbar and Undo on 2026-12-16).
+- Never pause on a `waitForExistence` for something that never comes: on
+  Xcode 27 each one that runs out also collects failure triage (a tree snapshot,
+  1 to 22 s on a busy simulator). `PantryUITests.requireLaidOut` paused 1.5 s 24
+  times that way and `testSwipeMovesRedrawTheList` ran past its five minutes;
+  a time-out restarts the runner and is not retried, so it fails the shard
+  (#473). It now takes snapshots until two agree and the layout holds.
 - `ClipUITests` gives anything on the web page 60 s, not the usual 10: WebKit
   draws it and answers accessibility queries from its own process, which on a
   busy machine took over 10 s to show the page, and on CI 9 s and then 28 s to
@@ -874,7 +882,7 @@ both.
     quiet. And a failed test runs once more at once (`-retry-tests-on-failure -test-iterations 2`):
     it fails the shard only if it fails twice. A retry is never silent: the job summary lists
     each test that needed one, with its first failure, and raises it as a warning, and the
-    shard uploads its `.xcresult` then too. **Note every retried test on #395**; one that keeps
+    shard uploads its `.xcresult` then too. **Note every retried test on #473**; one that keeps
     coming back has a real problem to fix, and the retry is not a fix.
   - **How the classes are split.** `ios/scripts/ui-test-shard.sh <index> <count>`
     reads every class in `ios/RecipeClipperUITests` itself (a subclass of `XCTestCase`
