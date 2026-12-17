@@ -49,46 +49,73 @@ internal object PageTextReader {
     fun read(html: String, url: String): PageText = read(Jsoup.parse(html, url))
 
     fun read(doc: Document): PageText {
-        val lines = mutableListOf<String>()
-        val headings = mutableSetOf<String>()
-        val run = StringBuilder()
-        fun flush(heading: Boolean = false) {
-            val line = jsoupText(run)
-            if (line.isNotEmpty()) {
-                lines += line
-                if (heading) headings += line
-            }
-            run.setLength(0)
-        }
-        fun walk(node: Node, depth: Int, inItem: Boolean) {
-            for (child in node.childNodes()) {
-                if (child is TextNode) { run.append(child.wholeText); continue }
-                if (child !is Element) continue
-                val name = child.normalName()
-                when {
-                    name in SKIPPED -> Unit
-                    depth >= MAX_DEPTH -> { flush(); run.append(child.text()); flush() }
-                    inItem && name in JOINED_IN_ITEM -> { run.append(' '); walk(child, depth + 1, true); run.append(' ') }
-                    name in BLOCKS -> {
-                        val item = when (name) {
-                            "li" -> child.text().length <= ITEM_MAX
-                            "ul", "ol" -> false
-                            else -> inItem
-                        }
-                        flush(); walk(child, depth + 1, item); flush(heading = name in HEADINGS)
-                    }
-                    else -> walk(child, depth + 1, inItem)
-                }
-            }
-        }
-        doc.body()?.let { walk(it, 0, false) }
-        flush()
+        val (lines, headings) = doc.body()?.let { walk(it, recipe = false) } ?: (emptyList<String>() to emptySet())
 
         val title = doc.selectFirst("body h1")?.text()?.trim()?.ifEmpty { null }
             ?: doc.selectFirst("meta[property=og:title]")?.attr("content")?.trim()?.ifEmpty { null }
             ?: doc.title().trim().ifEmpty { null }
         val image = WebImageUrl.of(doc.selectFirst("meta[property=og:image]")?.absUrl("content"))
         return PageText(title, lines, JsonLdRecipeParser.pageLanguage(doc), image, headings)
+    }
+
+    /** Elements a recipe element's reading ([lines]) also passes over: a form (a comment box, a
+     *  newsletter sign-up) and an aside are never the recipe's own text. */
+    private val SKIPPED_IN_RECIPE = setOf("form", "aside")
+
+    /**
+     * The lines of [root] alone: a page's schema.org Recipe element that marks up nothing but its
+     * name ([MicrodataRecipeParser]), for [RecipeTextSplitter]. Read as [read] reads a page, except
+     * that a line that is nothing but link text ("View More Recipes", a share button) is left
+     * out, as are forms and asides.
+     */
+    fun lines(root: Element): List<String> = walk(root, recipe = true).first
+
+    /** The lines under [root], and which of them are section headings; [recipe]: see [lines]. */
+    private fun walk(root: Element, recipe: Boolean): Pair<List<String>, Set<String>> {
+        val lines = mutableListOf<String>()
+        val headings = mutableSetOf<String>()
+        val run = StringBuilder()
+        // Whether the run holds text outside a link; only [recipe] reads it.
+        var ownText = false
+        fun flush(heading: Boolean = false) {
+            val line = jsoupText(run)
+            if (line.isNotEmpty() && (!recipe || ownText)) {
+                lines += line
+                if (heading) headings += line
+            }
+            run.setLength(0)
+            ownText = false
+        }
+        fun walk(node: Node, depth: Int, inItem: Boolean, inLink: Boolean) {
+            for (child in node.childNodes()) {
+                if (child is TextNode) {
+                    run.append(child.wholeText)
+                    if (recipe && !inLink && !ownText && !child.isBlank) ownText = true
+                    continue
+                }
+                if (child !is Element) continue
+                val name = child.normalName()
+                when {
+                    name in SKIPPED || recipe && name in SKIPPED_IN_RECIPE -> Unit
+                    depth >= MAX_DEPTH -> { flush(); run.append(child.text()); ownText = true; flush() }
+                    inItem && name in JOINED_IN_ITEM -> {
+                        run.append(' '); walk(child, depth + 1, true, inLink); run.append(' ')
+                    }
+                    name in BLOCKS -> {
+                        val item = when (name) {
+                            "li" -> child.text().length <= ITEM_MAX
+                            "ul", "ol" -> false
+                            else -> inItem
+                        }
+                        flush(); walk(child, depth + 1, item, inLink); flush(heading = name in HEADINGS)
+                    }
+                    else -> walk(child, depth + 1, inItem, inLink || name == "a")
+                }
+            }
+        }
+        walk(root, 0, false, false)
+        flush()
+        return lines to headings
     }
 
     /** Decoded text as Jsoup's `text()` gives it: whitespace runs (NBSP too) as one space, no

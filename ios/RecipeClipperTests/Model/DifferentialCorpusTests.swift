@@ -74,6 +74,10 @@ import XCTest
 // then ArticleRecipeParser.parse's headline, each recipe's name, ingredients and steps, and their
 // language (nil, [], [], [], nil: none).
 // Write only `Article("<html>"),`.
+// Microdata rows: a page with a schema.org Recipe item (attributes single-quoted), at
+// https://example.com/m, then MicrodataRecipeParser.parse's name (nil: no recipe), ingredients,
+// steps, yield and language; a Recipe element marking up only its name is split as written text.
+// Write only `Micro("<html>"),`.
 // Trailing-text rows (#99): a grocery line, then GroceryDecisions.split's core and trailing text,
 // or nil. Write only `Trail("2 eggs, beaten"),`.
 // Calendar rows (#52): a summary's text, then MealPlanIcs.contentLine("SUMMARY", text), escaped
@@ -310,6 +314,15 @@ final class DifferentialCorpusTests: XCTestCase {
         init(_ html: String, _ headline: String?, _ names: [String], _ ingredients: [[String]], _ steps: [[String]], _ language: String?) {
             self.html = html; self.headline = headline; self.names = names; self.ingredients = ingredients; self.steps = steps
             self.language = language
+        }
+    }
+
+    private struct Micro {
+        let html: String; let name: String?; let ingredients: [String]; let steps: [String]; let yield: String?
+        let language: String?
+        init(_ html: String, _ name: String?, _ ingredients: [String], _ steps: [String], _ yield: String?, _ language: String?) {
+            self.html = html; self.name = name; self.ingredients = ingredients; self.steps = steps
+            self.yield = yield; self.language = language
         }
     }
 
@@ -2100,6 +2113,18 @@ final class DifferentialCorpusTests: XCTestCase {
         Article("<html lang='en'><body><main><h1>Soup</h1><section><ul><li>2 onions</li><li>1 l stock</li><li>3 carrots</li></ul></section><section><p>Chop.</p></section><aside><p>Sign up for our newsletter.</p></aside><p>Simmer.</p></main><footer><p>© 2026</p></footer></body></html>", "Soup", ["Soup"], [["2 onions", "1 l stock", "3 carrots"]], [["Chop.", "Simmer."]], "en"),
     ]
 
+    private static let micros: [Micro] = [
+        Micro("<html lang='en'><head><meta property='og:image' content='/pasta.jpg'></head><body><article itemscope itemtype='https://schema.org/Recipe'><div><img src='/pasta.jpg'><span><a title='Print'><svg><path d='M0 0'></path></svg></a></span></div><div><span itemprop='name'><h1>Cajun Jambalaya Pasta</h1></span><section><p>Servings: 2</p></section><section><h4>Ingredients</h4><ul><li>2 fz. Olive Oil</li><li>1 lb. Boneless/Skinless Chicken Breasts, cut into 1\" pieces</li><li>1/2 tsp. Kosher Salt</li></ul></section><section><h4>Directions</h4><ol><li>Heat the olive oil in a large sauté pan.</li><li>Drop the pasta into boiling salted water, and cook until “al dente.”</li></ol></section><div><a href='/recipes' class='btn'>View More Recipes</a></div></div></article></body></html>", "Cajun Jambalaya Pasta", ["2 fz. Olive Oil", "1 lb. Boneless/Skinless Chicken Breasts, cut into 1\" pieces", "1/2 tsp. Kosher Salt"], ["Heat the olive oil in a large sauté pan.", "Drop the pasta into boiling salted water, and cook until “al dente.”"], "2", "en"),
+        Micro("<html lang='en'><body><article itemscope itemtype='https://schema.org/Recipe'><h1 itemprop='name'>Toast</h1><h4>Ingredients</h4><ul><li>2 slices bread</li><li>1 tbsp butter</li></ul><h4>Directions</h4><ol><li>Toast the bread.</li><li>Butter it, see <a href='/b'>our butter</a>.</li></ol><form><textarea>Leave a comment</textarea><p>Your name</p></form><aside><p>Sign up for our newsletter.</p></aside></article></body></html>", "Toast", ["2 slices bread", "1 tbsp butter"], ["Toast the bread.", "Butter it, see our butter."], nil, "en"),
+        Micro("<html lang='en'><body><div itemscope itemtype='https://schema.org/Recipe'><span itemprop='name'>Toast</span><p>We love toast with 2 slices of bread and butter. Toast it and eat it.</p></div></body></html>", nil, [], [], nil, nil),
+        Micro("<html lang='en'><body><div itemscope itemtype='https://schema.org/Recipe'><span itemprop='name'>Toast</span><h4>Ingredients</h4><ul><li>2 slices bread</li><li>1 tbsp butter</li></ul></div></body></html>", nil, [], [], nil, nil),
+        Micro("<html lang='en'><body><div itemscope itemtype='https://schema.org/Recipe'><span itemprop='name'>Toast</span></div><h4>Ingredients</h4><ul><li>2 slices bread</li><li>1 tbsp butter</li></ul><h4>Directions</h4><ol><li>Toast.</li></ol></body></html>", nil, [], [], nil, nil),
+        Micro("<html lang='de'><body><div itemscope itemtype='https://schema.org/Recipe'><h1 itemprop='name'>Toast</h1><meta itemprop='recipeYield' content='4 Portionen'><p>Für 2 Personen</p><h3>Zutaten</h3><ul><li>2 Scheiben Brot</li><li>1 EL Butter</li></ul><h3>Zubereitung</h3><ol><li>Das Brot toasten.</li><li>Mit Butter bestreichen.</li></ol></div></body></html>", "Toast", ["2 Scheiben Brot", "1 EL Butter"], ["Das Brot toasten.", "Mit Butter bestreichen."], "4 Portionen", "de"),
+        Micro("<html lang='nl'><body><div itemscope itemtype='https://schema.org/Recipe'><h1 itemprop='name'>Toast</h1><h3>Ingrediënten</h3><ul><li>2 sneetjes brood</li><li>1 el boter</li></ul><h3>Bereiding</h3><ol><li>Het brood roosteren.</li></ol></div></body></html>", nil, [], [], nil, nil),
+        Micro("<html lang='en'><body><div itemscope itemtype='https://schema.org/Recipe'><span itemprop='name'>Toast</span><p>Ingredients:</p><p>2 slices bread<br>1 tbsp butter</p><p>Method:</p><p>1. Toast the bread.<br>2. Butter it.</p><p>Notes:</p><p>Keeps a day.</p></div></body></html>", "Toast", ["2 slices bread", "1 tbsp butter"], ["Toast the bread.", "Butter it."], nil, "en"),
+        Micro("<html lang='en'><body><div itemscope itemtype='https://schema.org/Recipe'><span itemprop='author' itemscope itemtype='https://schema.org/Person'><span itemprop='name'>Jane</span></span><h2 itemprop='name'>Lemon Bars</h2><span itemprop='recipeYield'>16 bars</span><ul><li itemprop='recipeIngredient'>1 cup flour</li><li itemprop='recipeIngredient'>2 lemons</li></ul><ol itemprop='recipeInstructions'><li>Heat the oven to 350°F.</li><li>Bake 25 minutes.</li></ol><p>Ingredients</p><p>Not read.</p></div></body></html>", "Lemon Bars", ["1 cup flour", "2 lemons"], ["Heat the oven to 350°F.", "Bake 25 minutes."], "16 bars", "en"),
+    ]
+
     private static let trails: [Trail] = [
         Trail("2 eggs (dfsafs -", "2 eggs", "(dfsafs -"),
         Trail("2 ears of corn, shucked", "2 ears of corn", ", shucked"),
@@ -3497,6 +3522,17 @@ final class DifferentialCorpusTests: XCTestCase {
             let photos = StepPhotos.aligned(SiteRules.stepPhotos(html: row.html, url: url, steps: row.steps) ?? [], row.steps.count)
             XCTAssertEqual(photos, row.photos, row.html)
             XCTAssertEqual(StepPhotos.numbered(row.steps, photos).map { $0.map(\.number) }, row.numbers, row.html)
+        }
+    }
+
+    func testMicrodataRecipesMatchKotlin() {
+        for row in Self.micros {
+            let recipe = MicrodataRecipeParser.parse(html: row.html, sourceUrl: "https://example.com/m")
+            XCTAssertEqual(recipe?.name, row.name, row.html)
+            XCTAssertEqual(recipe?.ingredients ?? [], row.ingredients, row.html)
+            XCTAssertEqual(recipe?.instructions ?? [], row.steps, row.html)
+            XCTAssertEqual(recipe?.yield, row.yield, row.html)
+            XCTAssertEqual(recipe?.language, row.language, row.html)
         }
     }
 

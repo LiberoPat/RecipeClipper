@@ -36,31 +36,52 @@ enum PageTextReader {
     /// How deep the walk goes; deeper content is read as one line.
     private static let maxDepth = 200
 
-    static func read(html: String, url: String) -> PageText {
-        let tree = HtmlTree(html)
+    /// Elements a recipe element's reading (`lines(tree:root:)`) also passes over: a form (a
+    /// comment box, a newsletter sign-up) and an aside are never the recipe's own text.
+    private static let skippedInRecipe: Set<String> = ["form", "aside"]
+
+    /// The lines of `root` alone: a page's schema.org Recipe element that marks up nothing but its
+    /// name (`MicrodataRecipeParser`), for `RecipeTextSplitter`. Read as `read` reads a page, except
+    /// that a line that is nothing but link text ("View More Recipes", a share button) is left
+    /// out, as are forms and asides.
+    static func lines(tree: HtmlTree, root: Int) -> [String] {
+        walk(tree: tree, root: root, recipe: true).lines
+    }
+
+    /// The lines under `root`, and which of them are section headings; `recipe`: see `lines`.
+    private static func walk(tree: HtmlTree, root: Int, recipe: Bool) -> (lines: [String], headings: Set<String>) {
         var lines: [String] = []
         var headingLines = Set<String>()
         var run = ""
+        // Whether the run holds text outside a link; only `recipe` reads it.
+        var ownText = false
         func flush(heading: Bool = false) {
             let line = JsonLdRecipeParser.stripHtml(run)
-            if !line.isEmpty {
+            if !line.isEmpty && (!recipe || ownText) {
                 lines.append(line)
                 if heading { headingLines.insert(line) }
             }
             run = ""
+            ownText = false
         }
-        func walk(_ index: Int, depth: Int, inItem: Bool) {
+        func walk(_ index: Int, depth: Int, inItem: Bool, inLink: Bool) {
             for child in tree.elements[index].children {
                 switch child {
                 case .text(let start, let end):
-                    run += tree.source(start, end)
+                    let text = tree.source(start, end)
+                    run += text
+                    // Jsoup's isBlank: decoded, nothing but whitespace (a no-break space too).
+                    if recipe && !inLink && !ownText
+                        && JsonLdRecipeParser.stripHtml(text).contains(where: { !$0.isWhitespace }) {
+                        ownText = true
+                    }
                 case .element(let c):
                     let name = tree.elements[c].name
-                    if skipped.contains(name) { continue }
+                    if skipped.contains(name) || recipe && skippedInRecipe.contains(name) { continue }
                     if depth >= maxDepth {
-                        flush(); run = tree.text(of: c); flush()
+                        flush(); run = tree.text(of: c); ownText = true; flush()
                     } else if inItem && joinedInItem.contains(name) {
-                        run += " "; walk(c, depth: depth + 1, inItem: true); run += " "
+                        run += " "; walk(c, depth: depth + 1, inItem: true, inLink: inLink); run += " "
                     } else if blocks.contains(name) {
                         let item: Bool
                         switch name {
@@ -68,15 +89,21 @@ enum PageTextReader {
                         case "ul", "ol": item = false
                         default: item = inItem
                         }
-                        flush(); walk(c, depth: depth + 1, inItem: item); flush(heading: headings.contains(name))
+                        flush(); walk(c, depth: depth + 1, inItem: item, inLink: inLink); flush(heading: headings.contains(name))
                     } else {
-                        walk(c, depth: depth + 1, inItem: inItem)
+                        walk(c, depth: depth + 1, inItem: inItem, inLink: inLink || name == "a")
                     }
                 }
             }
         }
-        walk(0, depth: 0, inItem: false)
+        walk(root, depth: 0, inItem: false, inLink: false)
         flush()
+        return (lines, headingLines)
+    }
+
+    static func read(html: String, url: String) -> PageText {
+        let tree = HtmlTree(html)
+        let (lines, headingLines) = walk(tree: tree, root: 0, recipe: false)
 
         func first(_ test: (HtmlTree.Element) -> Bool) -> Int? { tree.elements.indices.first { test(tree.elements[$0]) } }
         func meta(_ property: String) -> String? {
