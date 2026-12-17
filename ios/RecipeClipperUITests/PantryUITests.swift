@@ -151,8 +151,10 @@ final class PantryUITests: RecipeUITestCase {
 
     /// A touch and hold starts selecting with that row checked; taps check two more; Remove takes
     /// all three with one Undo, which puts them all back.
+    /// The launch holds the snackbar until Undo (`-uiTestHoldUndo`): on CI the queries between
+    /// it showing and Undo being tapped once took past its ten seconds (2026-12-16).
     func testSelectThreeRemoveAndUndo() {
-        launch(.walkthroughPantry)
+        launch(.walkthroughPantry, extraArguments: ["-uiTestHoldUndo"])
         require(tabBar.buttons["Pantry"], "the Pantry tab").tap()
         require(pantryRow("soy sauce"), "the pantry")
         reveal(pantryRow("garlic"), "garlic").press(forDuration: 0.8)
@@ -283,16 +285,10 @@ final class PantryUITests: RecipeUITestCase {
         var placed = Set<String>()
         for pass in 0..<4 {
             if pass == 1 { for _ in 0..<3 { app.swipeDown() } } else if pass > 1 { app.swipeUp() }
-            // Let the move's animation and the scroll settle.
-            _ = app.staticTexts["#203 settle"].waitForExistence(timeout: 1.5)
-            let visible = onScreen().sorted { $0.frame.minY < $1.frame.minY }
-            for (a, b) in zip(visible, visible.dropFirst()) {
-                XCTAssertLessThan(b.frame.minY - a.frame.maxY, 30, "a blank row between \(a.name) and \(b.name)", file: file, line: line)
-            }
-            for (index, entry) in visible.enumerated() where !entry.heading {
-                guard let want = expected[entry.name], let heading = visible[..<index].last(where: \.heading) else { continue }
-                XCTAssertEqual(heading.name, want, "\(entry.name)'s heading", file: file, line: line)
-                placed.insert(entry.name)
+            let visible = settled(expected)
+            for problem in problems(visible, expected) { XCTFail(problem, file: file, line: line) }
+            for (index, entry) in visible.enumerated() where !entry.heading && expected[entry.name] != nil {
+                if visible[..<index].contains(where: \.heading) { placed.insert(entry.name) }
             }
         }
         XCTAssertEqual(placed, Set(expected.keys), "the rows seen under a heading", file: file, line: line)
@@ -304,12 +300,46 @@ final class PantryUITests: RecipeUITestCase {
         }
     }
 
-    /// The headings and rows fully on screen, from one snapshot of the tree. Asking each element
+    private typealias Entry = (name: String, heading: Bool, frame: CGRect)
+
+    /// What's on screen once the move's animation and the scroll have settled: snapshots of the
+    /// tree until two in a row agree and show `expected` laid out, or five seconds pass (then the
+    /// last, for the checks to report). A fixed 1.5 s pause stood here; on a slow CI simulator
+    /// each one that ran out also cost XCTest's failure triage (up to 20 s), and with 24 of them
+    /// `testSwipeMovesRedrawTheList` ran past its five minutes (2026-12-01, 12-04, 12-16).
+    private func settled(_ expected: [String: String], within: TimeInterval = 5) -> [Entry] {
+        let deadline = Date().addingTimeInterval(within)
+        var last = onScreen()
+        while Date() < deadline {
+            let next = onScreen()
+            let still = next.count == last.count
+                && zip(next, last).allSatisfy { $0.name == $1.name && $0.frame == $1.frame }
+            if still && problems(next, expected).isEmpty { return next }
+            last = next
+        }
+        return last
+    }
+
+    /// What's wrong with the list as `visible` shows it: a gap tall enough to be a blank row, or a
+    /// named row under the wrong heading (the nearest one above it). Rows off screen aren't judged.
+    private func problems(_ visible: [Entry], _ expected: [String: String]) -> [String] {
+        var found: [String] = []
+        for (a, b) in zip(visible, visible.dropFirst()) where b.frame.minY - a.frame.maxY >= 30 {
+            found.append("a blank row between \(a.name) and \(b.name)")
+        }
+        for (index, entry) in visible.enumerated() where !entry.heading {
+            guard let want = expected[entry.name], let heading = visible[..<index].last(where: \.heading) else { continue }
+            if heading.name != want { found.append("\(entry.name)'s heading: \(heading.name), not \(want)") }
+        }
+        return found
+    }
+
+    /// The headings and rows fully on screen, top to bottom, from one snapshot of the tree. Asking each element
     /// for `exists` and `frame` costs a round trip to the app every time: about a hundred per
     /// check, which took each test above to nine minutes on CI (#296).
-    private func onScreen() -> [(name: String, heading: Bool, frame: CGRect)] {
+    private func onScreen() -> [Entry] {
         guard let root = try? app.snapshot() else { return [] }
-        var found: [(name: String, heading: Bool, frame: CGRect)] = []
+        var found: [Entry] = []
         var seen = Set<String>()
         func visit(_ node: XCUIElementSnapshot) {
             // The count boxes over the list (#286) read "Run out" too: not a heading.
@@ -324,7 +354,7 @@ final class PantryUITests: RecipeUITestCase {
             node.children.forEach(visit)
         }
         visit(root)
-        return found
+        return found.sorted { $0.frame.minY < $1.frame.minY }
     }
 }
 
