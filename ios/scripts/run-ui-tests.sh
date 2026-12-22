@@ -10,7 +10,7 @@
 #   minutes make single XCTest steps take 3-13 s, in whichever class runs then.
 # - Retries are never silent: every test that needed one is listed in the job summary
 #   ($GITHUB_STEP_SUMMARY) and raised as a ::warning:: with its first failure, so a repeat offender
-#   can be noted on #395. A test that failed both times is an ::error:: and fails the shard.
+#   can be noted on #473. A test that failed both times is an ::error:: and fails the shard.
 # - The test runner never starting is the simulator, not a test: it crashed while bootstrapping
 #   (#296), hung before connecting, or xcodebuild couldn't find the booted device (the xcode-27
 #   image of 2026-12-16, actions/runner-images#15553). The simulator is rebooted and the shard
@@ -95,12 +95,12 @@ def annotate(level, key, title, text):
 
 summary = []
 if retried:
-    summary.append("#### Passed on retry (note each on #395)")
+    summary.append("#### Passed on retry (note each on #473)")
     for key in retried:
         detail = first_error.get(key)
         summary.append("- `%s` failed, then passed%s" % (key, (": %s:%s %s" % detail) if detail else ""))
         annotate("warning", key, "UI test passed on retry",
-                 "%s failed, then passed on retry (note it on #395)" % key)
+                 "%s failed, then passed on retry (note it on #473)" % key)
 if failed:
     summary.append("#### Failed on every try")
     for key in failed:

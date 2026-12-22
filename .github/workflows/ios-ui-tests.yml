@@ -83,7 +83,7 @@ jobs:
           ios/scripts/warm-simulator.sh "$udid" ios/build/DerivedData/Build/Products/Debug-iphonesimulator/RecipeClipper.app
 
       # A failed test runs once more at once; it fails the shard only if it fails twice. Every
-      # retry is listed in the summary and raised as a warning (note it on #395). The script
+      # retry is listed in the summary and raised as a warning (note it on #473). The script
       # also gives each test five minutes (ten at most), runs a test that hung once more on its
       # own, and reruns the shard once if the test runner never started (#296). The step stops
       # well inside the job's limit, so a stuck run still keeps its log and uploads its results
