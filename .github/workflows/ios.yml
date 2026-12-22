@@ -14,8 +14,10 @@ permissions:
 
 env:
   # The project needs Xcode 27 and the iOS 27 SDK. Select it explicitly so an
-  # image update can't quietly switch Xcode under us.
-  DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+  # image update can't quietly switch Xcode under us. 27.2, not 27.0: the
+  # image of 2026-12-16 hangs iOS 27.0 simulators (actions/runner-images#15553;
+  # ios-ui-tests.yml uses the same).
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
 
 jobs:
   # Skip the heavy job when a pull request touches none of its files. A skipped
@@ -65,7 +67,7 @@ jobs:
         run: |
           xcodebuild test \
             -project RecipeClipper.xcodeproj -scheme RecipeClipper \
-            -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.0' \
+            -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.2' \
             -only-testing:RecipeClipperTests \
             -resultBundlePath build/RecipeClipperTests.xcresult
 
