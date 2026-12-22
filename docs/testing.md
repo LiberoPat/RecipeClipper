@@ -631,7 +631,7 @@ or the calls will fail as "not mocked".
 
 The extension's logic is unit-tested (`RecipeClipperTests/Share`). What
 needs the real share sheet is `ShareExtensionUITests`. It drives Safari to a
-page, shares it to Pith, checks the card, then checks that the app
+page, shares it to Recipe Clipper, checks the card, then checks that the app
 shows the recipe. It is skipped unless `RC_SHARE_E2E_BASE` is set, so CI
 never runs it. It writes to the app's real App Group database, so use a
 simulator of your own:

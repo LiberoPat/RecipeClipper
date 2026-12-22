@@ -21,7 +21,7 @@ struct RootView: View {
             .environment(\.groceryPantryLabel, container.featureFlags.isOn(.groceryPantryLabel))
             // Step photos (#433): the recipe screen's thumbnails and viewer.
             .environment(\.stepPhotos, container.featureFlags.isOn(.stepPhotos))
-            // A file sent from another Pith (#149) opens its sheet over whatever is on
+            // A file sent from another Recipe Clipper (#149) opens its sheet over whatever is on
             // screen; a `recipeclipper://` link imports as before.
             .onOpenURL { url in
                 if url.isFileURL, let receive = container.receiveFileViewModel {

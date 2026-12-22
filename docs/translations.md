@@ -76,7 +76,7 @@ Two things need a native speaker, both drafts written by Claude:
 
 Nineteen `pro_*` strings were drafted on both platforms by Claude, for a native speaker to check; ten
 went on 2026-11-23, when the Week extras became free (the four extras' titles and lines and the two
-locked lines), so nine remain: the badge and the screen's title keep the names "Pro" and "Pith Pro" in
+locked lines), so nine remain: the badge and the screen's title keep the names "Pro" and "Recipe Clipper Pro" in
 every language;
 "One-time purchase, never a subscription." (*Compra única, nunca una suscripción*, *Achat unique,
 jamais un abonnement*, *Einmaliger Kauf, nie ein Abo*, *Acquisto una tantum, mai un abbonamento*,
@@ -387,7 +387,7 @@ native ear; the reason is the later passes'.
 | `recipes_quick_pantry_note` | "…al menos la mitad de los ingredientes… por nombre, no por cantidad" and its equivalents | The honest statement of the rule (half, by name, not by amount): check it stays that plain. |
 | `recipes_pantry_have` | "Tienes 6 de 8", "Vous avez 6 sur 8", "Du hast 6 von 8", "Hai 6 su 8", "Você tem 6 de 8" | The count says "of" the ingredients without the noun, as the English "You have 6 of 8". |
 
-**The Plan tab and the name Pith (#414, 2026-11-20, drafts)**
+**The Plan tab (#414, 2026-11-20, drafts)**
 
 `tab_week` (the tab, its screen's title and the Settings section) is "Plan", in each language
 the word the app already uses for the meal plan ("Add to plan"), so the two agree:
@@ -396,12 +396,11 @@ the word the app already uses for the meal plan ("Add to plan"), so the two agre
 |---|---|---|---|---|---|---|
 | `tab_week` | Plan | Planning | Plan | Piano | Plano | French follows "Ajouter au planning"; Italian follows "Aggiungi al piano" (and moves with it if that becomes "programma", below). The Week/Month toggle (`action_week_view`) stays "Semana", "Semaine", "Woche", "Settimana". |
 | `mealplan_intro`, `mealplan_open_week`, `groceries_empty` | en Plan / Abrir Plan / desde Plan | dans Planning / Ouvrir Planning / depuis le Planning | im Plan / Plan öffnen / aus dem Plan | nel Piano / Apri Piano / dal Piano | no Plano / Abrir Plano / pelo Plano | The tab named as a place, as "Semana" was. |
-| `share_target_label` (Android; English "Clip recipe to Pith") | Guardar receta en Pith | Garder la recette dans Pith | Rezept in Pith speichern | Salva ricetta in Pith | Salvar receita no Pith | The share sheet and selection-menu entry: "save" rather than the clip verb ("Recortar", "Découper"…), which reads oddly as an action on a link. Short enough not to truncate? |
-| iOS share extension `CFBundleDisplayName` (English "Clip Recipe") | Guardar receta | Garder la recette | Rezept speichern | Salva ricetta | Salvar receita | The same, without the name: it sits under the Pith icon. |
 
-"Pith" is a name, never translated (`app_name` and `home_title` are `translatable="false"`);
-in the sentences it takes the article a brand does ("do Pith", "o Pith" in Portuguese,
-"Pith-Export" in German).
+"Recipe Clipper" is a name, never translated (`app_name` and `home_title` are
+`translatable="false"`); in the sentences it takes the article a brand does ("do Recipe
+Clipper", "o Recipe Clipper" in Portuguese, "Recipe-Clipper-Export" in German). The app was
+called Pith from 2026-11-20 to 2026-12-17; the strings went back to their earlier wording.
 
 **Open questions**
 

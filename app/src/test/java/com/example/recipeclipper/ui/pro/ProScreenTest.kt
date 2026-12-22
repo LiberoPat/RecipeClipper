@@ -49,7 +49,7 @@ class ProScreenTest {
     @Test
     fun saysWhatProAddsThatItIsOneTimeAndThatTheAppIsFree() {
         show(FakeEntitlements())
-        compose.onNodeWithText("Pith Pro").assertIsDisplayed()
+        compose.onNodeWithText("Recipe Clipper Pro").assertIsDisplayed()
         listOf("Move…", "Remove from plan").forEach {
             compose.onNodeWithText(it).performScrollTo().assertIsDisplayed()
         }

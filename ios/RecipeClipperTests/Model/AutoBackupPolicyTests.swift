@@ -55,28 +55,33 @@ final class AutoBackupPolicyTests: XCTestCase {
 
     func testCopiesAreNamedByTheLocalMinute() {
         let name = AutoBackupPolicy.fileName(now: now, timeZone: TimeZone(identifier: "UTC")!)
-        XCTAssertEqual(name, "pith-backup-2027-01-15-0800.zip")
+        XCTAssertEqual(name, "recipe-clipper-backup-2027-01-15-0800.zip")
         XCTAssertTrue(AutoBackupPolicy.isBackupFile(name))
     }
 
-    func testCopiesFromBeforeTheRenameAreStillTheAppsOwnOldestByTime() {
-        // #414: the old prefix sorts after "pith-" by name, so only the time may decide.
-        let old = (1 ... 3).map { "recipe-clipper-backup-2026-09-0\($0)-1200.zip" }
-        XCTAssertTrue(old.allSatisfy(AutoBackupPolicy.isBackupFile))
-        let new = (4 ... 5).map { "pith-backup-2026-09-0\($0)-1200.zip" }
-        let gone = AutoBackupPolicy.toDelete(existing: old + new, written: new.last!)
-        XCTAssertEqual(Set(gone), Set(old.prefix(2)))
+    func testCopiesFromWhileTheAppWasPithAreStillItsOwnOldestByTime() {
+        // #414: copies written as Pith (until 2026-12-17) sit between two generations of
+        // "recipe-clipper-backup-…" copies; by name they'd sort oldest, so only the time may decide.
+        let first = (1 ... 2).map { "recipe-clipper-backup-2026-09-0\($0)-1200.zip" }
+        let pith = (3 ... 4).map { "pith-backup-2026-09-0\($0)-1200.zip" }
+        XCTAssertTrue((first + pith).allSatisfy(AutoBackupPolicy.isBackupFile))
+        let written = "recipe-clipper-backup-2026-09-05-1200.zip"
+        let gone = AutoBackupPolicy.toDelete(existing: first + pith + [written], written: written)
+        XCTAssertEqual(Set(gone), Set(first))
+        let newer = (6 ... 8).map { "recipe-clipper-backup-2026-09-0\($0)-1200.zip" }
+        let later = AutoBackupPolicy.toDelete(existing: pith + [written] + newer, written: newer.last!)
+        XCTAssertEqual(Set(later), Set(pith + [written]))
     }
 
     func testOnlyTheAppsOwnCopiesBeyondTheNewestThreeGo() {
-        let ours = (1 ... 5).map { "pith-backup-2026-09-0\($0)-1200.zip" }
-        let theirs = ["recipe-clipper-2026-09-01.zip", "notes.txt", "recipe-clipper-backup-2026-09-01-1200 (1).zip"]
+        let ours = (1 ... 5).map { "recipe-clipper-backup-2026-09-0\($0)-1200.zip" }
+        let theirs = ["recipe-clipper-2026-09-01.zip", "notes.txt", "recipe-clipper-backup-2026-09-01-1200 (1).zip", "pith-2026-09-01.zip"]
         let gone = AutoBackupPolicy.toDelete(existing: ours + theirs, written: ours.last!)
         XCTAssertEqual(Set(gone), Set(ours.prefix(5 - AutoBackupPolicy.keep)))
     }
 
     func testTheCopyJustWrittenIsKeptWhateverItsName() {
-        let ours = (1 ... 4).map { "pith-backup-2026-09-0\($0)-1200.zip" }
+        let ours = (1 ... 4).map { "recipe-clipper-backup-2026-09-0\($0)-1200.zip" }
         let gone = AutoBackupPolicy.toDelete(existing: ours + ["renamed.zip"], written: "renamed.zip")
         XCTAssertEqual(Set(gone), Set(ours.prefix(2)))
     }
