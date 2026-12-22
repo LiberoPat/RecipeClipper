@@ -840,14 +840,20 @@ both.
   tests run where") don't run in CI yet.
 - **iOS** (`ios.yml`, check `iOS unit tests`), same triggers, on the
   `xcode-27` runner image (arm64, macOS 27, Xcode 27 only; in public preview
-  as of September 2026). `DEVELOPER_DIR` selects Xcode 27 explicitly. It runs
-  `RecipeClipperTests` on the image's iPhone 17 / iOS 27.0 simulator and
-  uploads the `.xcresult` on failure.
+  as of September 2026). `DEVELOPER_DIR` selects Xcode 27.2 explicitly. It runs
+  `RecipeClipperTests` on the image's iPhone 17 / iOS 27.2 simulator and
+  uploads the `.xcresult` on failure. **27.2, not 27.0** (both workflows): on the
+  image of 2026-12-16 (`20261216.0451`, which added the Xcode 27.3 RC), a booted
+  iOS 27.0 simulator kept the runner's three cores overloaded and never settled.
+  Installing the app took up to 13 minutes, xcodebuild couldn't find the booted
+  device, tests hung and runners were lost, so the UI suite failed every night from
+  12-16 (actions/runner-images#15553; iOS 27.2 is GitHub's workaround in #15374).
+  Locally, iOS 27.0 is still fine.
 - **iOS UI tests** (`ios-ui-tests.yml`), about 30-35 minutes: nightly at 03:00
   UTC and on demand (Actions → iOS UI tests → Run workflow, or
   `gh workflow run ios-ui-tests.yml --ref <branch>`). The suite was one job of
   about two hours, so it runs as **five parallel shards** (a matrix, `fail-fast`
-  off, 90 minutes each; three shards took 51 minutes). Each shard builds for testing
+  off, 120 minutes each; three shards took 51 minutes). Each shard builds for testing
   itself (the builds overlap, about four minutes, which beats one build plus uploading
   and downloading its products), then tests on a simulator it creates and boots first,
   and deletes after. The result named `iOS UI tests` is a last small job that needs
@@ -860,9 +866,16 @@ both.
   test has five minutes (ten at most), so a stuck one fails alone, and no
   diagnostics are collected from the simulator (after a failure that timed
   out at ten minutes, every time). If the
-  test runner crashes before any test runs ("never finished bootstrapping",
-  the preview image's simulator hanging), it reboots the simulator and runs
-  once more (#296).
+  test runner never starts (it crashed while bootstrapping, or hung before connecting,
+  or xcodebuild couldn't find the booted device), it reboots the simulator and runs
+  the shard once more (#296). **A test that runs past its allowance** gets no passed or
+  failed line, and xcodebuild doesn't retry it: the runner restarts and moves on. So
+  when only such tests failed, the script runs them once more on their own, and they
+  fail the shard only if they hang or fail again. The summary lists them under "Ran past
+  its time allowance" (it used to count them as nothing and report "0 failed" for a
+  failed shard). The step stops at 85 minutes, inside the job's 120, because a job that
+  hits its own limit keeps no log at all. A step that hits its limit still uploads its
+  results.
   - **Warm-up and one retry** (#395). A fresh simulator's first-boot work (wallpapers,
     widgets, Shortcuts, sync daemons: about eight CPU-minutes, measured on a 10-core Mac) ran
     under the first ten-odd minutes of tests on the runner's few cores: in the logs of two full
