@@ -11,6 +11,8 @@ import Foundation
 /// (followed by a stray `</p>`), so steps are split at block boundaries rather than taken one
 /// per `<p>`, which would lose step 1.
 ///
+/// A Recipe item that marks up only its name has its own text split as written text (`written`).
+///
 /// Pure: page text in, recipe out, no network I/O. A port of Android's `MicrodataRecipeParser`,
 /// which leans on Jsoup; `HtmlTree` below stands in for Jsoup's DOM, and both are tested
 /// against the same pages.
@@ -46,29 +48,60 @@ enum MicrodataRecipeParser {
         }) {
             instructions = reader.steps(directions, depth: 0)
         }
-        if ingredients.isEmpty && instructions.isEmpty { return nil }
+        let declared = reader.props(root, "inLanguage").map(reader.value).first(where: { !$0.isEmpty })
+        if ingredients.isEmpty && instructions.isEmpty {
+            return written(html: html, reader: reader, root: root, name: name, declared: declared, sourceUrl: sourceUrl)
+        }
 
-        let language = LanguageWords.resolve(
-            declared: reader.props(root, "inLanguage").map(reader.value).first(where: { !$0.isEmpty }),
-            page: JsonLdRecipeParser.pageLanguage(html: html)
-        ) { LanguageWords.detectionText(name: name, ingredients: ingredients) }
+        let language = LanguageWords.resolve(declared: declared, page: JsonLdRecipeParser.pageLanguage(html: html)) {
+            LanguageWords.detectionText(name: name, ingredients: ingredients)
+        }
         let words = LanguageWords.forTag(language)
-
-        let ogImage = tree.elements.first {
-            $0.name == "meta" && $0.attributes["property"] == "og:image"
-        }.flatMap { reader.absolute($0.attributes["content"] ?? "") }
 
         return Recipe(
             name: name,
-            // The first that is a web image (#235): a lazy loader's data: placeholder gives way.
-            image: reader.props(root, "image").lazy.compactMap { WebImageUrl.of(reader.value($0)) }.first
-                ?? WebImageUrl.of(ogImage),
+            image: reader.image(root),
             ingredients: ingredients,
             instructions: instructions,
             prepTime: reader.duration(root, "prepTime", words),
             cookTime: reader.duration(root, "cookTime", words),
             totalTime: reader.duration(root, "totalTime", words),
             yield: Servings.pickYield(reader.props(root, "recipeYield").map(reader.value).filter { !$0.isEmpty }, words: words),
+            sourceUrl: sourceUrl,
+            language: language
+        )
+    }
+
+    /// A Recipe element that marks up its name and nothing to cook (The Cheesecake Factory: an
+    /// `<article itemscope itemtype="https://schema.org/Recipe">` whose one itemprop is the name,
+    /// with "Ingredients" and "Directions" as plain headings and lists inside it). The page says
+    /// this element is the recipe, so its own text is read as written text is: split by
+    /// `RecipeTextSplitter` in the recipe's language, which needs an ingredients block and steps,
+    /// so text that isn't laid out as a recipe still finds nothing. The name stays the
+    /// microdata's; any yield or time it marks up wins over the text's.
+    private static func written(
+        html: String, reader: Reader, root: Int, name: String, declared: String?, sourceUrl: String
+    ) -> Recipe? {
+        let lines = PageTextReader.lines(tree: reader.tree, root: root)
+        let language = LanguageWords.resolve(declared: declared, page: JsonLdRecipeParser.pageLanguage(html: html)) {
+            LanguageWords.detectionText(name: name, ingredients: lines)
+        }
+        // A language with no tables stays as written: nothing to split it with.
+        guard let words = LanguageWords.forTag(language),
+              let split = RecipeTextSplitter.splitLines(
+                  lines.map { RecipeTextSplitter.line($0, words: words, plain: true) }, words: words
+              )?.recipe
+        else { return nil }
+        return Recipe(
+            name: name,
+            image: reader.image(root),
+            ingredients: split.ingredients,
+            instructions: split.instructions,
+            prepTime: reader.duration(root, "prepTime", words) ?? split.prepTime,
+            cookTime: reader.duration(root, "cookTime", words) ?? split.cookTime,
+            totalTime: reader.duration(root, "totalTime", words) ?? split.totalTime,
+            yield: Servings.pickYield(reader.props(root, "recipeYield").map(reader.value).filter { !$0.isEmpty }, words: words)
+                ?? split.yield,
             sourceUrl: sourceUrl,
             language: language
         )
@@ -131,6 +164,15 @@ enum MicrodataRecipeParser {
         func absolute(_ raw: String) -> String? {
             guard !raw.isEmpty, let url = URL(string: raw, relativeTo: URL(string: sourceUrl)) else { return nil }
             return url.absoluteString
+        }
+
+        /// The first `image` that is a web image (#235: a lazy loader's data: placeholder gives
+        /// way), else `og:image`.
+        func image(_ root: Int) -> String? {
+            let ogImage = tree.elements.first {
+                $0.name == "meta" && $0.attributes["property"] == "og:image"
+            }.flatMap { absolute($0.attributes["content"] ?? "") }
+            return props(root, "image").lazy.compactMap { WebImageUrl.of(value($0)) }.first ?? WebImageUrl.of(ogImage)
         }
 
         func duration(_ root: Int, _ name: String, _ words: LanguageWords?) -> String? {

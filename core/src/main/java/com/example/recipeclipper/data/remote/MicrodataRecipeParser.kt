@@ -21,6 +21,8 @@ import org.jsoup.nodes.Element
  * `<p>` (followed by a stray `</p>`), so steps are split at block boundaries rather than
  * taken one per `<p>`, which would lose step 1.
  *
+ * A Recipe item that marks up only its name has its own text split as written text ([written]).
+ *
  * Pure: takes a parsed page, does no network I/O. The rules match the iOS port's
  * `MicrodataRecipeParser`, and both are tested against the same pages.
  */
@@ -47,19 +49,17 @@ internal object MicrodataRecipeParser {
         val instructions = props(root, "recipeInstructions").flatMap { steps(it, 0) }.ifEmpty {
             root.selectFirst(".jetpack-recipe-directions")?.let { steps(it, 0) }.orEmpty()
         }
-        if (ingredients.isEmpty() && instructions.isEmpty()) return null
+        val declared = props(root, "inLanguage").map(::value).firstOrNull { it.isNotBlank() }
+        if (ingredients.isEmpty() && instructions.isEmpty()) return written(doc, root, name, declared, sourceUrl)
 
-        val language = LanguageWords.resolve(
-            props(root, "inLanguage").map(::value).firstOrNull { it.isNotBlank() },
-            JsonLdRecipeParser.pageLanguage(doc)
-        ) { LanguageWords.detectionText(name, ingredients) }
+        val language = LanguageWords.resolve(declared, JsonLdRecipeParser.pageLanguage(doc)) {
+            LanguageWords.detectionText(name, ingredients)
+        }
         val words = LanguageWords.forTag(language)
 
         return Recipe(
             name = name,
-            // The first that is a web image (#235): a lazy loader's data: placeholder gives way.
-            image = props(root, "image").firstNotNullOfOrNull { WebImageUrl.of(value(it)) }
-                ?: WebImageUrl.of(doc.selectFirst("meta[property=og:image]")?.absUrl("content")),
+            image = image(doc, root),
             ingredients = ingredients,
             instructions = instructions,
             prepTime = duration(root, "prepTime", words),
@@ -70,6 +70,44 @@ internal object MicrodataRecipeParser {
             language = language
         )
     }
+
+    /**
+     * A Recipe element that marks up its name and nothing to cook (The Cheesecake Factory: an
+     * `<article itemscope itemtype="https://schema.org/Recipe">` whose one itemprop is the name,
+     * with "Ingredients" and "Directions" as plain headings and lists inside it). The page says
+     * this element is the recipe, so its own text is read as written text is: split by
+     * [RecipeTextSplitter] in the recipe's language, which needs an ingredients block and steps,
+     * so text that isn't laid out as a recipe still finds nothing. The name stays the
+     * microdata's; any yield or time it marks up wins over the text's.
+     */
+    private fun written(doc: Document, root: Element, name: String, declared: String?, sourceUrl: String): Recipe? {
+        val lines = PageTextReader.lines(root)
+        val language = LanguageWords.resolve(declared, JsonLdRecipeParser.pageLanguage(doc)) {
+            LanguageWords.detectionText(name, lines)
+        }
+        // A language with no tables stays as written: nothing to split it with.
+        val words = LanguageWords.forTag(language) ?: return null
+        val split = RecipeTextSplitter.splitLines(lines.map { RecipeTextSplitter.line(it, words, plain = true) }, words)
+            ?.recipe ?: return null
+        return Recipe(
+            name = name,
+            image = image(doc, root),
+            ingredients = split.ingredients,
+            instructions = split.instructions,
+            prepTime = duration(root, "prepTime", words) ?: split.prepTime,
+            cookTime = duration(root, "cookTime", words) ?: split.cookTime,
+            totalTime = duration(root, "totalTime", words) ?: split.totalTime,
+            yield = Servings.pickYield(props(root, "recipeYield").map(::value).filter { it.isNotBlank() }, words)
+                ?: split.yield,
+            sourceUrl = sourceUrl,
+            language = language
+        )
+    }
+
+    /** The first `image` that is a web image (#235: a lazy loader's data: placeholder gives way), else `og:image`. */
+    private fun image(doc: Document, root: Element): String? =
+        props(root, "image").firstNotNullOfOrNull { WebImageUrl.of(value(it)) }
+            ?: WebImageUrl.of(doc.selectFirst("meta[property=og:image]")?.absUrl("content"))
 
     /** `itemtype` is a space-separated list of type URLs; any one naming schema.org's Recipe. */
     private fun isRecipeType(itemtype: String): Boolean =

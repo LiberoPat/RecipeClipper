@@ -5,6 +5,7 @@ import com.example.recipeclipper.data.remote.CardHeadings
 import com.example.recipeclipper.data.remote.CheckReason
 import com.example.recipeclipper.data.remote.JsonLdRecipeParser
 import com.example.recipeclipper.data.remote.MealPlanImport
+import com.example.recipeclipper.data.remote.MicrodataRecipeParser
 import com.example.recipeclipper.data.remote.PhotoBox
 import com.example.recipeclipper.data.remote.PhotoLine
 import com.example.recipeclipper.data.remote.PhotoTextSorter
@@ -192,6 +193,10 @@ import java.io.File
  * of each recipe written inside its article, and their language (nil, [], [], [], nil: none);
  * write only the page.
  *
+ * `Micro("<html>")` rows pin [MicrodataRecipeParser.parse]: a page (its attributes single-quoted)
+ * at `https://example.com/m`, as the recipe's name (nil: no recipe), ingredients, steps, yield and
+ * language; a Recipe element marking up only its name is split as written text; write only the page.
+ *
  * Only these sections are generated here, plus the Swift test's `systems` list and the
  * header comment naming it, both written from [systems] below. The other sections of the
  * Swift file (stripHtml, yields, URLs, formatting, clocks, JSON-LD) are left exactly as they are.
@@ -304,6 +309,8 @@ class DifferentialCorpusTest {
     )
     // An article row (#435): a page with no recipe data.
     private val articleRow = Regex("""^(\s*)Article\("((?:[^"\\]|\\.)*)"""")
+    // A microdata row: a page with a schema.org Recipe item.
+    private val microRow = Regex("""^(\s*)Micro\("((?:[^"\\]|\\.)*)"""")
     // A splitter row (#208): free text, a Reddit post's or a photo's.
     private val splitRow = Regex("""^(\s*)Split\("((?:[^"\\]|\\.)*)"""")
     // A shared-text row (#306): text shared into the app.
@@ -433,6 +440,15 @@ class DifferentialCorpusTest {
             val ingredients = found.joinToString(", ", "[", "]") { list(it.ingredients) }
             val steps = found.joinToString(", ", "[", "]") { list(it.steps) }
             return m.groupValues[1] + "Article(${q(html)}, $headline, $names, $ingredients, $steps, $language),"
+        }
+        microRow.find(line)?.let { m ->
+            val html = unescape(m.groupValues[2])
+            val r = MicrodataRecipeParser.parse(html, "https://example.com/m")
+            val parsed = r?.let {
+                "${q(it.name)}, ${list(it.ingredients)}, ${list(it.instructions)}, " +
+                    "${it.yield?.let(::q) ?: "nil"}, ${it.language?.let(::q) ?: "nil"}"
+            } ?: "nil, [], [], nil, nil"
+            return m.groupValues[1] + "Micro(${q(html)}, $parsed),"
         }
         siteRow.find(line)?.let { m ->
             val (host, html) = m.groupValues[2] to unescape(m.groupValues[3])
