@@ -11,8 +11,13 @@
 # - Retries are never silent: every test that needed one is listed in the job summary
 #   ($GITHUB_STEP_SUMMARY) and raised as a ::warning:: with its first failure, so a repeat offender
 #   can be noted on #473. A test that failed both times is an ::error:: and fails the shard.
-# - The test runner crashing before any test ran ("never finished bootstrapping", #296) is the
-#   simulator, not a test: the simulator is rebooted and the shard runs once more.
+# - The test runner never starting is the simulator, not a test: it crashed while bootstrapping
+#   (#296), hung before connecting, or xcodebuild couldn't find the booted device (the xcode-27
+#   image of 2026-12-16, actions/runner-images#15553). The simulator is rebooted and the shard
+#   runs once more.
+# - A test that runs past its time allowance gets no passed or failed line and no retry: the
+#   runner restarts and moves on, so the shard fails on one try. When nothing else failed, those
+#   tests run once more on their own, and fail the shard only if they fail again.
 #
 # Each test gets five minutes (ten at most), so one stuck test fails alone instead of running the
 # job into its timeout. No diagnostics from the simulator: collecting them after a failure timed
@@ -31,11 +36,20 @@ import re
 import sys
 
 CASE = re.compile(r"Test Case '-\[(\w+)\.(\w+) (\w+)\]' (passed|failed|skipped) \(([\d.]+) seconds\)")
+# A test past its allowance gets this line instead of passed or failed, and is not retried.
+HUNG = re.compile(r"Test Case '-\[(\w+)\.(\w+) (\w+)\]' exceeded execution time allowance")
 ERROR = re.compile(r"^(\S+?\.swift):(\d+): error: -\[(\w+)\.(\w+) (\w+)\] : (.*)$")
 
-runs = collections.OrderedDict()   # "Class.test" -> ["failed", "passed", ...]
+# --hung: print an -only-testing argument for each test whose last try hung, and exit 0 only if
+# some did and nothing else went wrong (no test failed for good, no test runner error), so
+# running just those again settles the shard. Nothing goes to the job summary.
+hung_mode = sys.argv[1:2] == ["--hung"]
+paths = sys.argv[2:] if hung_mode else sys.argv[1:]
+
+runs = collections.OrderedDict()   # "Class.test" -> ["failed", "passed", "hung", ...]
 first_error = {}                   # "Class.test" -> (file, line, message), its first failure's
-for path in sys.argv[1:]:
+runner_error = False               # "… encountered an error (…)": the test runner itself failed
+for path in paths:
     try:
         lines = open(path, encoding="utf-8", errors="replace").read().splitlines()
     except FileNotFoundError:
@@ -49,12 +63,21 @@ for path in sys.argv[1:]:
                 file = file[file.index("/ios/") + 1:] if "/ios/" in file else os.path.basename(file)
                 first_error[key] = (file, m.group(2), m.group(6))
             continue
-        m = CASE.search(line)
+        m = CASE.search(line) or HUNG.search(line)
         if m:
-            runs.setdefault(m.group(2) + "." + m.group(3), []).append(m.group(4))
+            result = m.group(4) if m.re is CASE else "hung"
+            runs.setdefault(m.group(2) + "." + m.group(3), []).append(result)
+        elif "encountered an error (" in line:
+            runner_error = True
 
-retried = [k for k, r in runs.items() if r[-1] != "failed" and "failed" in r]
+retried = [k for k, r in runs.items() if r[-1] not in ("failed", "hung") and ("failed" in r or "hung" in r)]
 failed = [k for k, r in runs.items() if r[-1] == "failed"]
+hung = [k for k, r in runs.items() if r[-1] == "hung"]
+
+if hung_mode:
+    for key in hung:
+        print("-only-testing:RecipeClipperUITests/" + key.replace(".", "/"))
+    sys.exit(0 if hung and not failed and not runner_error else 1)
 
 
 def escape(text):
@@ -87,9 +110,18 @@ if failed:
             key, "twice" if tries == 2 else "once" if tries == 1 else "%d times" % tries,
             (": %s:%s %s" % detail) if detail else ""))
         annotate("error", key, "UI test failed on every try", "%s failed on every try" % key)
+if hung:
+    summary.append("#### Ran past its time allowance")
+    for key in hung:
+        detail = first_error.get(key)
+        summary.append("- `%s` hung %s%s" % (
+            key, "twice" if runs[key].count("hung") > 1 else "once",
+            (": %s:%s %s" % detail) if detail else ""))
+        annotate("error", key, "UI test ran past its time allowance", "%s hung" % key)
 if runs:
-    summary.append("%d tests: %d passed first time, %d passed on retry, %d failed." % (
-        len(runs), sum(1 for r in runs.values() if "failed" not in r), len(retried), len(failed)))
+    summary.append("%d tests: %d passed first time, %d passed on retry, %d failed, %d hung." % (
+        len(runs), sum(1 for r in runs.values() if "failed" not in r and "hung" not in r),
+        len(retried), len(failed), len(hung)))
 else:
     summary.append("No test results in the log.")
 
@@ -104,6 +136,8 @@ output = os.environ.get("GITHUB_OUTPUT")
 if output and retried:
     with open(output, "a", encoding="utf-8") as f:
         f.write("retried=true\n")
+# Non-zero while a test's last try failed or hung.
+sys.exit(1 if failed or hung else 0)
 PY
 }
 
@@ -133,13 +167,14 @@ run_tests() {
 
 mkdir -p build
 rm -rf build/RecipeClipperUITests.xcresult build/RecipeClipperUITests-rerun.xcresult \
-  build/ui-tests.log build/ui-tests-rerun.log
+  build/RecipeClipperUITests-hung.xcresult \
+  build/ui-tests.log build/ui-tests-rerun.log build/ui-tests-hung.log
 
 run_tests "" "$@"
 status=$?
 logs=(build/ui-tests.log)
-if [ "$status" -ne 0 ] && grep -q "never finished bootstrapping" build/ui-tests.log; then
-  echo "The test runner never started: rebooting the simulator and running once more."
+if [ "$status" -ne 0 ] && grep -qE "never finished bootstrapping|hung before establishing connection|Unable to find a device matching the provided destination" build/ui-tests.log; then
+  echo "The test runner didn't start or connect: rebooting the simulator and running once more."
   xcrun simctl shutdown "$udid"
   xcrun simctl boot "$udid"
   xcrun simctl bootstatus "$udid" -b
@@ -148,5 +183,19 @@ if [ "$status" -ne 0 ] && grep -q "never finished bootstrapping" build/ui-tests.
   logs+=(build/ui-tests-rerun.log)
 fi
 
-report "${logs[@]}"
+# Tests that hung in the last run, when nothing else went wrong in it: once more, on their own.
+last_log=${logs[${#logs[@]}-1]}
+if [ "$status" -ne 0 ] && hung=$(report --hung "$last_log") && [ -n "$hung" ]; then
+  echo "Only tests that ran past their time allowance failed: running them once more."
+  # One -only-testing: argument per line.
+  # shellcheck disable=SC2086
+  run_tests "-hung" $hung
+  status=$?
+  logs+=(build/ui-tests-hung.log)
+fi
+
+# A test whose last try failed or hung fails the shard, whatever xcodebuild's last exit said.
+if ! report "${logs[@]}" && [ "$status" -eq 0 ]; then
+  status=1
+fi
 exit "$status"
