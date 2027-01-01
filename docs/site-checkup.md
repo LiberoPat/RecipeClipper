@@ -11,13 +11,41 @@ Runs cover about 20 sites each, different ones every time. The 2026-11-20 run
 was blocked entirely (proxy), so its batch 1 was run on 2026-11-21 with the
 sites that were reachable; "not tested" sites go first next run.
 
-Next run, in order: the "retest" sites of 2026-12-15 (cookpad, lecker.de, cuisineactuelle.fr, recipetineats, recetasderechupete, mundoreceitabolos), then the rest of the schedule list. The 2026-11-21
+Next run, in order: the sites still untested (lecker.de and misya.info gave no recipe link in a plain listing; mundoreceitabolos.com.br and cookpad.com are unreachable or script-rendered; panelinha, cookaround and cocinafacil stay open as issues #436, #471, #470), then re-test the 2027-01-01 sites' other recipe pages, then new sites found by web search (e.g. cucchiaio's sister sites, ricette.it, kochbar.de, recettes.tf1, receitasnestle, kurashiru's neighbours, saveur, bonappetit's new pages). The 2026-11-21
 recheck from a home connection covered the 21 sites the cloud run missed; the 8 that
 block a plain fetch even there (allrecipes, simplyrecipes, seriouseats, chefkoch.de,
 budgetbytes, foodnetwork, halfbakedharvest, sallysbakingaddiction) can only be checked
 through the app's rendered fetch.
 
 ## Runs
+
+### 2027-01-01
+
+Method as before (plain GET, mobile Safari user-agent, ~1.5 s apart, recipe URLs from each listing page,
+`BlogPageParser.parse`, a throwaway JVM test not committed). 34 pages on 13 sites.
+
+| Site | Result |
+|---|---|
+| bbc.co.uk/food (3) | pass |
+| cookist.it (2) | issue #478: the photo's number "(1)" is left at the end of every step (bare text, so no `stepPhotos` marker can name it) |
+| cucchiaio.it (3) | pass |
+| cuisineactuelle.fr (3) | fixed (rule): a sponsored recipe ended with "Retrouvez tous nos produits U dans votre magasin U ou en Drive sur coursesu.com."; the "Anti-gaspi" tip stays, it is advice |
+| delishkitchen.tv (3) | pass (ja) |
+| directoalpaladar.com (1) | pass: an article with no recipe markup gives NoRecipeFound, as designed |
+| essen-und-trinken.de (2) | pass (de) |
+| jamieoliver.com (3) | pass |
+| kingarthurbaking.com (3) | pass (tips kept apart, #432) |
+| marmiton.org (3) | pass; the artichoke's one ingredient line is the site's own |
+| recipetineats.com (2) | pass (groups kept); "Side salad suggestions in post." on one last step is the site's own text |
+| tasteofhome.com (3) | pass; "Editor's Tip:" stays glued to the last step: advice, not noise (as Bon Appetit's "Do Ahead:") |
+| tudogostoso.com.br (3) | pass (pt-br) |
+| lecker.de, misya.info | not tested: no recipe link in the listing's plain HTML |
+| mundoreceitabolos.com.br | blocked (no connection) |
+
+Video links (YouTube / TikTok / Instagram): the repo still has no handling (#418 and #307 are
+the open requests), so nothing to check or break.
+Rules added: `cuisineactuelle.fr` stepNoise (`site-rules.json` version 4), with the fixture
+`site-cuisineactuelle-buche-roulee.html` and a test on both platforms.
 
 ### 2026-12-15
 

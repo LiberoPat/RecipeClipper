@@ -82,6 +82,16 @@ final class SiteRulesTests: XCTestCase {
         XCTAssertEqual(last, "Servir el puré de hablas y espolvorear cebollín finamente picado.")
     }
 
+    func testCuisineActuellesSponsorLineLeavesTheLastStep() throws {
+        let steps = try recipe(
+            "site-cuisineactuelle-buche-roulee",
+            "https://www.cuisineactuelle.fr/recettes/buche-roulee-express-a-la-confiture-de-fraise-allegee-u-108292"
+        ).instructions
+        XCTAssertEqual(steps.count, 8)
+        XCTAssertTrue(steps.last?.hasSuffix("avec du fromage blanc et une cuillère de confiture.") == true)
+        XCTAssertFalse(steps.contains { $0.contains("coursesu.com") })
+    }
+
     private let avena = "https://recetas.elperiodico.com/receta-de-galletas-de-avena-faciles-y-rapidas-67303.html"
     private let smitten = "https://smittenkitchen.com/2013/11/green-bean-casserole-with-crispy-onions/"
     private let arancini = "https://ricette.giallozafferano.it/Arancini-di-riso.html"
