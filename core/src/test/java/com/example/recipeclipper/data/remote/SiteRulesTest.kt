@@ -86,6 +86,16 @@ class SiteRulesTest {
         assertEquals("Servir el puré de hablas y espolvorear cebollín finamente picado.", last)
     }
 
+    @Test fun `Cuisine Actuelle's sponsor line leaves the last step`() {
+        val steps = recipe(
+            "site-cuisineactuelle-buche-roulee",
+            "https://www.cuisineactuelle.fr/recettes/buche-roulee-express-a-la-confiture-de-fraise-allegee-u-108292"
+        ).instructions
+        assertEquals(8, steps.size)
+        assertTrue(steps.last().endsWith("avec du fromage blanc et une cuillère de confiture."))
+        assertTrue(steps.none { "coursesu.com" in it })
+    }
+
     private val avena = "https://recetas.elperiodico.com/receta-de-galletas-de-avena-faciles-y-rapidas-67303.html"
     private val smitten = "https://smittenkitchen.com/2013/11/green-bean-casserole-with-crispy-onions/"
     private val arancini = "https://ricette.giallozafferano.it/Arancini-di-riso.html"
